@@ -29,3 +29,9 @@ def test_text_without_separators_is_cut_hard():
     chunks=split_text("x"*1000, chunk_size=300, overlap=50)
     assert all(len(c)<=300 for c in chunks)
     assert len(chunks)==4
+
+def test_custom_length_function():
+    words=" ".join(f"word{i}" for i in range(100))
+    chunks=split_text(words, chunk_size=20, overlap=5, length=lambda s: len(s.split()))
+    assert len(chunks)>1
+    assert all(len(c.split()) <= 20 for c in chunks)

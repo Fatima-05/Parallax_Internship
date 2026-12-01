@@ -82,3 +82,53 @@
 2026-11-24 22:07:11,976 stored 14000/14088 | 6.9 ms per chunk | RAM 1452 MB, GPU peak 403 MB
 2026-11-24 22:07:13,081 stored 14088/14088 | 8.6 ms per chunk | RAM 1452 MB, GPU peak 403 MB
 2026-11-24 22:07:13,089 done: 14088 chunks in 156.7 s (11.1 ms per chunk) | collection size 14088
+2026-11-30 16:58:27,255 Use pytorch device_name: cuda
+2026-11-30 16:58:27,255 Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-11-30 16:59:48,326 5993 documents -> 8353 chunks (size 200 tokens, overlap 40)
+2026-11-30 16:59:48,878 Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-11-30 16:59:48,935 Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-11-30 16:59:48,938 Failed to send telemetry event CollectionGetEvent: capture() takes 1 positional argument but 3 were given
+2026-11-30 16:59:48,942 0 chunks already stored, 8353 to embed
+2026-11-30 16:59:55,472 stored 500/8353 | 10.6 ms per chunk | RAM 1487 MB, GPU peak 341 MB
+2026-11-30 17:00:01,045 stored 1000/8353 | 8.7 ms per chunk | RAM 1491 MB, GPU peak 341 MB
+2026-11-30 17:00:06,292 stored 1500/8353 | 8.4 ms per chunk | RAM 1495 MB, GPU peak 341 MB
+2026-11-30 17:00:11,529 stored 2000/8353 | 7.9 ms per chunk | RAM 1493 MB, GPU peak 341 MB
+2026-11-30 17:00:16,420 stored 2500/8353 | 8.2 ms per chunk | RAM 1473 MB, GPU peak 341 MB
+2026-11-30 17:00:21,676 stored 3000/8353 | 8.7 ms per chunk | RAM 1474 MB, GPU peak 341 MB
+2026-11-30 17:00:26,189 stored 3500/8353 | 7.9 ms per chunk | RAM 1477 MB, GPU peak 341 MB
+2026-11-30 17:00:30,644 stored 4000/8353 | 7.8 ms per chunk | RAM 1478 MB, GPU peak 341 MB
+2026-11-30 17:00:35,027 stored 4500/8353 | 7.4 ms per chunk | RAM 1480 MB, GPU peak 341 MB
+2026-11-30 17:00:39,439 stored 5000/8353 | 7.8 ms per chunk | RAM 1481 MB, GPU peak 341 MB
+2026-11-30 17:00:43,910 stored 5500/8353 | 7.8 ms per chunk | RAM 1476 MB, GPU peak 341 MB
+2026-11-30 17:00:49,639 stored 6000/8353 | 8.1 ms per chunk | RAM 1458 MB, GPU peak 341 MB
+2026-11-30 17:00:55,327 stored 6500/8353 | 7.9 ms per chunk | RAM 1442 MB, GPU peak 341 MB
+2026-11-30 17:01:00,663 stored 7000/8353 | 8.4 ms per chunk | RAM 1442 MB, GPU peak 341 MB
+2026-11-30 17:01:07,487 stored 7500/8353 | 8.2 ms per chunk | RAM 1443 MB, GPU peak 341 MB
+2026-11-30 17:01:14,137 stored 8000/8353 | 8.8 ms per chunk | RAM 1445 MB, GPU peak 341 MB
+2026-11-30 17:01:18,976 stored 8353/8353 | 8.8 ms per chunk | RAM 1445 MB, GPU peak 341 MB
+2026-11-30 17:01:18,985 done: 8353 chunks in 90.0 s (10.8 ms per chunk) | collection size 8353
+2026-12-01 17:38:43,342 Use pytorch device_name: cuda
+2026-12-01 17:38:43,342 Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-12-01 17:39:15,639 5993 documents -> 8353 chunks (size 200 tokens, overlap 40)
+2026-12-01 17:39:16,506 Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-12-01 17:39:16,602 Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-12-01 17:39:16,604 Failed to send telemetry event CollectionGetEvent: capture() takes 1 positional argument but 3 were given
+2026-12-01 17:39:16,607 0 chunks already stored, 8353 to embed
+2026-12-01 17:39:23,278 stored 500/8353 | 10.8 ms per chunk | RAM 1567 MB, GPU peak 341 MB
+2026-12-01 17:39:28,649 stored 1000/8353 | 8.9 ms per chunk | RAM 1491 MB, GPU peak 341 MB
+2026-12-01 17:39:33,975 stored 1500/8353 | 8.5 ms per chunk | RAM 1495 MB, GPU peak 341 MB
+2026-12-01 17:39:39,071 stored 2000/8353 | 8.3 ms per chunk | RAM 1457 MB, GPU peak 341 MB
+2026-12-01 17:39:44,555 stored 2500/8353 | 8.1 ms per chunk | RAM 1437 MB, GPU peak 341 MB
+2026-12-01 17:39:49,709 stored 3000/8353 | 8.2 ms per chunk | RAM 1429 MB, GPU peak 341 MB
+2026-12-01 17:39:54,459 stored 3500/8353 | 8.1 ms per chunk | RAM 1432 MB, GPU peak 341 MB
+2026-12-01 17:39:59,229 stored 4000/8353 | 7.8 ms per chunk | RAM 1432 MB, GPU peak 341 MB
+2026-12-01 17:40:03,786 stored 4500/8353 | 7.7 ms per chunk | RAM 1434 MB, GPU peak 341 MB
+2026-12-01 17:40:08,871 stored 5000/8353 | 8.2 ms per chunk | RAM 1435 MB, GPU peak 341 MB
+2026-12-01 17:40:14,515 stored 5500/8353 | 8.1 ms per chunk | RAM 1438 MB, GPU peak 341 MB
+2026-12-01 17:40:19,396 stored 6000/8353 | 8.2 ms per chunk | RAM 1439 MB, GPU peak 341 MB
+2026-12-01 17:40:24,168 stored 6500/8353 | 7.6 ms per chunk | RAM 1441 MB, GPU peak 341 MB
+2026-12-01 17:40:29,204 stored 7000/8353 | 8.1 ms per chunk | RAM 1442 MB, GPU peak 341 MB
+2026-12-01 17:40:34,307 stored 7500/8353 | 8.0 ms per chunk | RAM 1442 MB, GPU peak 341 MB
+2026-12-01 17:40:39,612 stored 8000/8353 | 8.3 ms per chunk | RAM 1444 MB, GPU peak 341 MB
+2026-12-01 17:40:42,966 stored 8353/8353 | 7.7 ms per chunk | RAM 1444 MB, GPU peak 341 MB
+2026-12-01 17:40:42,968 done: 8353 chunks in 86.4 s (10.3 ms per chunk) | collection size 8353

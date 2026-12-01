@@ -24,8 +24,8 @@ def main():
     print("main started")
     p=argparse.ArgumentParser()
     p.add_argument("--input", default="data/processed/clean_corpus.parquet")
-    p.add_argument("--chunk-size", type=int, default=500)
-    p.add_argument("--overlap", type=int, default=100)
+    p.add_argument("--chunk-size", type=int, default=200)
+    p.add_argument("--overlap", type=int, default=40)
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--reset", action="store_true", help="delete the collection and rebuild it")
     a=p.parse_args()
@@ -34,13 +34,16 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", force=True,
                         handlers=[logging.StreamHandler(), logging.FileHandler("logs/build_index.log")])
 
+    model=get_model()
+    count_tokens=lambda s: len(model.tokenizer.encode(s, add_special_tokens=False))
+
     df=pd.read_parquet(a.input)
     chunks=[]
     for row in df.itertuples():
-        for i, text in enumerate(split_text(row.text, a.chunk_size, a.overlap)):
+        for i, text in enumerate(split_text(row.text, a.chunk_size, a.overlap, length=count_tokens)):
             chunks.append({"id": f"{row.id}_{i}", "text": text,
                            "meta": {"doc_id": row.id, "title": row.title, "chunk": i}})
-    log.info("%d documents -> %d chunks (size %d, overlap %d)", len(df), len(chunks), a.chunk_size, a.overlap)
+    log.info("%d documents -> %d chunks (size %d tokens, overlap %d)", len(df), len(chunks), a.chunk_size, a.overlap)
 
     client=get_client()
     if a.reset:
@@ -58,7 +61,6 @@ def main():
     if not todo:
         return
 
-    model=get_model()
     start=time.time()
     for i in range(0, len(todo), STORE_BATCH):
         batch=todo[i:i+STORE_BATCH]
