@@ -122,13 +122,17 @@ stop if it doesn't match. An empty or missing collection gives a clear message.
 
 **Benchmark** (10 queries, 8,353 chunks):
 ```text
-[paste the last 3 lines of the benchmark output: embed ms, search ms, mean recall@5]
+embed  ms: mean 13.6, p95 15.7
+search ms: mean 6.1, p95 7.1
+mean recall@5 vs exact search: 1.000
 ```
 I compared ChromaDB's results with an exact search. With the first (character-based)
 chunks, one query missed the true neighbours and recall was 0.900. Raising
-`hnsw:search_ef` from 10 to 100 and rebuilding fixed it, and I kept that setting. Most top
-results were clearly on topic, but the prime numbers and neural network queries matched
-only loosely.
+`hnsw:search_ef` from 10 to 100 and rebuilding fixed it, and I kept that setting. All the
+physics and math queries returned on-topic papers, for example the "high temperature
+superconductivity" query returned a paper on the superconducting state of YBa2Cu3O7. The
+prime numbers and neural network queries matched less strongly (similarity about 0.52),
+but the hits were still reasonable.
 
 **What could be better:**
 - The data is mostly 2007 physics and math papers, so machine learning queries match weakly.
