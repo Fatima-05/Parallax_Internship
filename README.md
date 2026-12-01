@@ -90,7 +90,7 @@ My environment check:
 
 ## Week 2: Chunking, embeddings and ChromaDB
 
-**What I did:** I split the 5,993 cleaned abstracts into 14,088 chunks, turned them into
+**What I did:** I split the 5,993 cleaned abstracts into 8,353 chunks, turned them into
 embeddings, stored them in ChromaDB, and built a search script and a benchmark.
 
 **To run it:**
@@ -103,33 +103,33 @@ python -m pytest -v
 The database is saved in `chroma_db/` and the embedding log in `logs/build_index.log`.
 
 **Chunking:** a recursive splitter that cuts at paragraphs, then lines, then sentences,
-then spaces. Chunks are at most 500 characters and overlap by 100 so nothing is lost at
-the edges. 6 tests cover it.
+then spaces. Chunks are at most 200 tokens and overlap by 40 so nothing is lost at the
+edges. Tokens are counted with the embedding model's own tokenizer, so every chunk fits
+inside the model's 256-token limit. My first version counted characters (500 per chunk,
+14,088 chunks), and I switched to tokens after the feedback on Week 2. 7 tests cover the
+splitter.
 
-**Embeddings:** `all-MiniLM-L6-v2` (384 numbers per chunk). It took about 6 to 8 ms per
-chunk on my GPU, 156.7 s for the whole build, with a peak of 403 MB GPU memory and about
-1.45 GB RAM.
+**Embeddings:** `all-MiniLM-L6-v2` (384 numbers per chunk). It took about 8 ms per chunk
+on my GPU, 86.4 s for the whole build, with a peak of 341 MB GPU memory and about 1.44 GB RAM.
 
 **Distance metric:** cosine distance (`1 - cosine similarity`), so a value close to 0
 means very similar meaning. It has to be set when the collection is created.
 
 **Saving and re-running:** chunk IDs are fixed and stored chunks are skipped, so running
-the build twice doesn't create duplicates. `--reset` rebuilds from scratch. The model name
-is saved with the collection, and the scripts stop if it doesn't match. An empty or
-missing collection gives a clear message.
+the build twice doesn't create duplicates. `--reset` rebuilds from scratch, which I need
+after changing the chunking. The model name is saved with the collection, and the scripts
+stop if it doesn't match. An empty or missing collection gives a clear message.
 
-**Benchmark** (10 queries, 14,088 chunks):
+**Benchmark** (10 queries, 8,353 chunks):
 ```text
-embed  ms: mean 14.4, p95 18.8
-search ms: mean 7.0, p95 15.3
-mean recall@5 vs exact search: 1.000
+[paste the last 3 lines of the benchmark output: embed ms, search ms, mean recall@5]
 ```
-I compared ChromaDB's results with an exact search. My first run scored 0.900 because one
-query missed the true neighbours. Raising `hnsw:search_ef` from 10 to 100 and rebuilding
-fixed it. Most top results were clearly on topic, but the prime numbers and neural network
-queries matched only loosely.
+I compared ChromaDB's results with an exact search. With the first (character-based)
+chunks, one query missed the true neighbours and recall was 0.900. Raising
+`hnsw:search_ef` from 10 to 100 and rebuilding fixed it, and I kept that setting. Most top
+results were clearly on topic, but the prime numbers and neural network queries matched
+only loosely.
 
 **What could be better:**
-- Chunks are cut by characters, not tokens.
 - The data is mostly 2007 physics and math papers, so machine learning queries match weakly.
 - I didn't test other chunk sizes.
