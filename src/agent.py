@@ -8,12 +8,12 @@ from groq import (APIConnectionError, APIStatusError, APITimeoutError,
 from src.guardrails import check_query, has_injection
 from src.tools import run_tool, tool_specs
 
-MODEL = "openai/gpt-oss-20b"
-MAX_STEPS = 5
-MAX_RETRIES = 3
-TOKEN_BUDGET = 8000
+MODEL="openai/gpt-oss-20b"
+MAX_STEPS=5
+MAX_RETRIES=3
+TOKEN_BUDGET=8000
 
-SYSTEM = (
+SYSTEM=(
     "You are a research assistant for a collection of ArXiv paper abstracts "
     "(mostly physics, maths and computer science from 2007). "
     "Use search_papers to find papers, calculator for any arithmetic, and web_search "
@@ -29,7 +29,7 @@ SYSTEM = (
 class Agent:
     def __init__(self):
         load_dotenv()
-        key = os.getenv("GROQ_API_KEY")
+        key=os.getenv("GROQ_API_KEY")
         if not key:
             raise SystemExit("GROQ_API_KEY not found. Put it in a .env file in the project folder.")
         self.client = Groq(api_key=key, timeout=20, max_retries=0)
@@ -41,29 +41,29 @@ class Agent:
                     model=MODEL, messages=messages, tools=tool_specs(),
                     tool_choice=tool_choice, temperature=0, max_tokens=1500)
             except (APITimeoutError, APIConnectionError, RateLimitError) as e:
-                error = e
+                error=e
             except BadRequestError as e:
                 if "tool_use_failed" not in str(e):
                     raise
-                error = e
-            wait = 2 ** attempt
+                error=e
+            wait=2 ** attempt
             print(f"  [retry {attempt + 1}] {type(error).__name__}, waiting {wait}s")
             time.sleep(wait)
         raise error
 
     def ask(self, question):
-        blocked = check_query(question)
+        blocked=check_query(question)
         if blocked:
             return blocked
 
-        messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
-        used = 0
+        messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
+        used=0
         for step in range(MAX_STEPS):
             if used > TOKEN_BUDGET:
                 return "Stopped: this question used more than the token budget."
-            choice = "auto" if step < MAX_STEPS - 1 else "none"
+            choice="auto" if step < MAX_STEPS - 1 else "none"
             try:
-                response = self.call_llm(messages, choice)
+                response=self.call_llm(messages, choice)
             except RateLimitError:
                 return "Rate limit reached. Please wait a minute and try again."
             except (APITimeoutError, APIConnectionError):
@@ -73,8 +73,8 @@ class Agent:
                     return "The request is too large for the model. Try a shorter question."
                 return f"The API returned an error ({e.status_code}): {e.message}"
 
-            used += response.usage.total_tokens
-            message = response.choices[0].message
+            used+=response.usage.total_tokens
+            message=response.choices[0].message
             if not message.tool_calls:
                 return message.content or "I don't have an answer for that."
 
@@ -87,9 +87,9 @@ class Agent:
             })
             for call in message.tool_calls:
                 print(f"  [tool] {call.function.name} {call.function.arguments}")
-                result = run_tool(call.function.name, call.function.arguments)
+                result=run_tool(call.function.name, call.function.arguments)
                 if has_injection(result):
-                    result = "Error: tool result blocked (possible prompt injection)."
+                    result="Error: tool result blocked (possible prompt injection)."
                 messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
 
         return "I couldn't finish within the allowed number of tool steps. Try a more specific question."
