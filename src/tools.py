@@ -2,10 +2,11 @@ import ast
 import math
 import operator
 import re
+
 import requests
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-MAX_TOOL_CHARS=1500
+MAX_TOOL_CHARS=2500
 _store={}
 
 
@@ -37,20 +38,27 @@ def store():
 def search_papers(args):
     collection, model = store()
     vector=model.encode(args.query, normalize_embeddings=True)
-    result=collection.query(query_embeddings=[vector.tolist()], n_results=args.k)
-    lines=[]
+    result = collection.query(query_embeddings=[vector.tolist()], n_results=args.k * 10)
+    lines, seen=[], set()
     for doc, meta, dist in zip(result["documents"][0], result["metadatas"][0], result["distances"][0]):
-        title=" ".join(meta["title"].split())
-        lines.append(f"[{1 - dist:.2f}] {title} (arXiv {meta['doc_id']}): {doc[:300]}")
-    return "\n".join(lines) or "No results."
+        title = " ".join(meta["title"].split())
+        if title.lower() in seen:
+            continue
+        seen.add(title.lower())
+        lines.append(f"[{1 - dist:.2f}] {title} (arXiv {meta['doc_id']}): {doc[:200]}")
+        if len(lines)==args.k:
+            break
+    if not lines:
+        return "No results."
+    return f"Found {len(lines)} different papers:\n" + "\n".join(lines)
 
 
-OPERATORS={
+OPERATORS = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
     ast.Div: operator.truediv, ast.FloorDiv: operator.floordiv,
     ast.Mod: operator.mod, ast.Pow: operator.pow,
 }
-FUNCTIONS={"sqrt": math.sqrt, "log": math.log, "sin": math.sin, "cos": math.cos, "tan": math.tan}
+FUNCTIONS = {"sqrt": math.sqrt, "log": math.log, "sin": math.sin, "cos": math.cos, "tan": math.tan}
 
 
 def evaluate(node):
@@ -58,7 +66,7 @@ def evaluate(node):
         return node.value
     if isinstance(node, ast.BinOp) and type(node.op) in OPERATORS:
         left, right=evaluate(node.left), evaluate(node.right)
-        if isinstance(node.op, ast.Pow) and abs(right)>100:
+        if isinstance(node.op, ast.Pow) and abs(right) > 100:
             raise ValueError("exponent too large")
         return OPERATORS[type(node.op)](left, right)
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
@@ -80,7 +88,7 @@ def web_search(args):
         timeout=10,
     )
     response.raise_for_status()
-    hits=response.json()["query"]["search"]
+    hits = response.json()["query"]["search"]
     return "\n".join(f"{h['title']}: {re.sub(r'<[^>]+>', '', h['snippet'])}" for h in hits) or "No results."
 
 
@@ -107,9 +115,9 @@ def run_tool(name, raw_args):
     try:
         args=schema.model_validate_json(raw_args or "{}")
     except ValidationError as e:
-        problems = "; ".join(f"{'.'.join(map(str, err['loc']))}: {err['msg']}" for err in e.errors())
+        problems="; ".join(f"{'.'.join(map(str, err['loc']))}: {err['msg']}" for err in e.errors())
         return f"Error: invalid arguments for {name} ({problems}). Fix them and try again."
     try:
         return str(function(args))[:MAX_TOOL_CHARS]
     except Exception as e:
-        return f"Error: {name} failed ({e})"                                                                                                                                                                                                                                                                                                                                                            
+        return f"Error: {name} failed ({e})"

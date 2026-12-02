@@ -2,6 +2,8 @@ import sys
 
 import torch
 import chromadb
+import logging
+logging.getLogger("chromadb.telemetry.product.posthog").setLevel(logging.CRITICAL)
 
 from src.agent import Agent
 
