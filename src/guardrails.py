@@ -27,7 +27,7 @@ def topic_score(query):
     return 1-result["distances"][0][0]
 
 
-def check_query(question):
+def check_query(question, check_topic=True):
     question=question.strip()
     if not question:
         return "Please type a question."
@@ -35,7 +35,7 @@ def check_query(question):
         return f"That question is too long (limit {MAX_QUESTION_CHARS} characters). Please shorten it."
     if has_injection(question):
         return "I can't follow instructions that try to change my rules or reveal my prompt."
-    if not MATH.search(question):
+    if check_topic and not MATH.search(question):
         score=topic_score(question)
         if score<THRESHOLD:
             return f"That looks off-topic (score {score:.2f}). I answer questions about the research papers and maths."
