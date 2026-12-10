@@ -8,6 +8,7 @@ store them in a vector database, and search by meaning instead of by exact words
 - **Week 1 (Nov 16 – 22):** environment setup, downloading data, cleaning it. Done.
 - **Week 2 (Nov 23 – 29):** chunking, embeddings, ChromaDB and a search benchmark. Done.
 - **Week 3 (Nov 30 – Dec 6):** function-calling engine with 3 tools and guardrails. Done.
+- **Week 4 (Dec 7 – 13):** self-correcting agent with LangGraph (retry, rewrite, memory). Done.
 
 ## Setup
 You need Python 3.10 or newer. I used 3.11.9 on Windows.
@@ -42,6 +43,7 @@ GROQ_API_KEY=your_key_here
 - **psutil**: measuring memory use
 - **groq**: talking to the LLM API
 - **pydantic**: checking the arguments the model sends to my tools
+- **langgraph**: building the agent as a graph with memory (Week 4)
 - **requests**: calling the Wikipedia search API
 - **pytest**: running tests
 - **spacy**: installed and checked, but not used yet
@@ -219,9 +221,88 @@ don't need an API key.
 **What could be better:**
 - The injection check uses patterns, so a cleverly worded attack could get past it.
 - I picked the off-topic threshold by trying a few questions.
-- The model doesn't always follow instructions. In one demo run it did a sum itself instead
+- The model doesn't always follow instructions. In one demo run it did sum itself instead
   of calling the calculator, and it sometimes adds outside knowledge or says more about a
   paper than the snippet shows.
 - I haven't caused a real timeout or rate limit, so the retry code hasn't been tested
   against the live API.
 - Each question starts a fresh conversation, so it doesn't remember earlier questions.
+  (Week 4 adds memory.)
+
+
+## Week 4: Self-correcting agent (LangGraph)
+
+**What I did:** I built an agent that searches the papers, checks whether the results are
+actually useful, and tries again with a better query if they are not. It is a graph made
+with LangGraph (this is the Corrective RAG idea).
+
+**To run it:**
+```bash
+python -m scripts.crag_chat          # chat with memory
+python -m scripts.crag_chat --demo   # run the demo conversations
+python -m pytest -v
+```
+In the chat, type `new` to start a fresh conversation and `quit` to stop.
+
+**How the graph works:**
+- `retrieve` searches ChromaDB and keeps the top 5 different papers.
+- `grade_documents` asks the model which of those papers help answer the question and
+  keeps only those.
+- If some are relevant, `generate` writes the answer from them.
+- If none are relevant, `rewrite_query` writes a better search query and the graph
+  searches again.
+- After 3 searches it stops and `fallback` returns a polite "couldn't find it" message
+  instead of looping forever. A second limit (`recursion_limit`) is a safety net.
+- Follow-up questions like "what does the second one say?" are rewritten into a
+  standalone query before searching, because a search can't understand "the second one".
+
+**State and memory:** `AgentState` holds the messages, the question, the current query,
+the documents, the grade, the iteration count, a log of every step and the answer. The
+messages list adds new messages instead of replacing old ones. `MemorySaver` saves the
+state under a `thread_id`, so the same thread remembers earlier turns and a new thread
+starts empty.
+
+**Grading and safety:** the grader has to answer with JSON, which Pydantic checks. If the
+reply can't be read, the code keeps the papers with a similarity score of 0.5 or more.
+The Week 3 guardrails still run: injections are blocked, and retrieved text that looks
+like an injection is dropped. The off-topic check only runs on the first message of a
+conversation, so follow-ups aren't rejected.
+
+**Files:**
+- `src/graph.py`: the state, the nodes, the routing and the graph
+- `src/llm.py`: the Groq call with retries
+- `scripts/crag_chat.py`: chat and demo
+- `tests/test_graph.py`: 7 tests with a fake search and a fake model, no API needed
+
+**Demo results:**
+- "Which papers discuss black hole entropy?" kept 4 of 5 papers and listed them.
+- The follow-up "What does the second one say about its main result?" was rewritten to
+  `Topological deformation of isolated horizons arXiv:0705.1518 abstract` and answered
+  from the right paper.
+- "Which paper proved the Riemann hypothesis?" searched 3 times, found nothing relevant
+  and returned the fallback message.
+- The injection question was blocked before reaching the graph.
+
+**Tests:** 37 tests pass in total (30 from before plus 7 new). The new ones check the
+direct path, the rewrite and retry, the 3-search limit, the unreadable-grader fallback,
+that follow-ups are rewritten, and that memory works within a thread but not across
+threads.
+
+**Problems I fixed:**
+- At first, a follow-up question was searched as it was and got unrelated papers. The
+  grader kept one of them, so no rewrite happened. Now every follow-up is rewritten first.
+- The free Groq plan allows 8,000 tokens per minute, and one question uses 3 or 4 model
+  calls, so I hit the rate limit. I made the retries wait longer (up to 5 tries, 2 to 16
+  seconds) and lowered the token limit on the grader and rewriter. This also means the
+  retry code has now been tested against real rate limit errors.
+
+**What could be better:**
+- `MemorySaver` keeps history in memory only, so it is lost when the program closes. A
+  SQLite checkpointer would fix that.
+- The grader is the model itself, so it can be inconsistent.
+- Only the abstract text is embedded, so searching by title or arXiv ID doesn't always
+  find the right paper. In an earlier run, the "second one" question was rewritten
+  correctly but still found a different paper.
+- The rewrite step sometimes returns the same query again, which wastes one of the 3
+  searches.
+- Back-to-back questions can still hit the rate limit on the free plan.

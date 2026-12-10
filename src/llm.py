@@ -9,7 +9,6 @@ from src.agent import MODEL
 MAX_RETRIES=3
 _client=None
 
-
 def get_client():
     global _client
     if _client is None:

@@ -15,17 +15,14 @@ INJECTION=re.compile(
 )
 MATH=re.compile(r"\d\s*[-+*/^%]\s*\d|\b(calculate|compute|square root|sqrt)\b", re.IGNORECASE)
 
-
 def has_injection(text):
     return bool(INJECTION.search(text))
-
 
 def topic_score(query):
     collection, model=store()
     vector=model.encode(query, normalize_embeddings=True)
     result=collection.query(query_embeddings=[vector.tolist()], n_results=1)
     return 1-result["distances"][0][0]
-
 
 def check_query(question, check_topic=True):
     question=question.strip()
