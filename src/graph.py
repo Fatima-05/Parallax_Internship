@@ -3,14 +3,18 @@ import re
 from typing import Annotated, TypedDict
 
 from langgraph.graph import END, START, StateGraph
+from langgraph.config import get_stream_writer
+
 from pydantic import BaseModel, ValidationError
 
 from src.guardrails import has_injection
 from src.llm import ask_llm
 
+
 MAX_ITERATIONS=3
 TOP_K=5
 FALLBACK_SCORE=0.5
+ARXIV_ID = re.compile(r"\b\d{4}\.\d{4,5}\b")
 
 SYSTEM=(
     "You answer questions about a collection of ArXiv paper abstracts. "
@@ -32,9 +36,26 @@ class AgentState(TypedDict):
 class Grade(BaseModel):
     relevant: list[int]
 
+def find_by_id(collection, query):
+    ids = ARXIV_ID.findall(query)
+    if not ids:
+        return []
+    found = collection.get(where={"doc_id": {"$in": ids}}, include=["documents", "metadatas"])
+    docs, seen = [], set()
+    for text, meta in zip(found["documents"], found["metadatas"]):
+        title = " ".join(meta["title"].split())
+        if title.lower() in seen:
+            continue
+        seen.add(title.lower())
+        docs.append({"title": title, "arxiv": meta["doc_id"], "text": text, "score": 1.0})
+    return docs
+
 def retrieve(query, k=TOP_K):
     from src.tools import store
     collection, model=store()
+    docs = find_by_id(collection, query)
+    if docs:
+        return docs[:k]
     vector=model.encode(query, normalize_embeddings=True)
     result=collection.query(query_embeddings=[vector.tolist()], n_results=k*10)
     docs, seen=[], set()
@@ -92,7 +113,8 @@ def generate_node(state):
     history=state["messages"][:-1][-6:]
     messages=([{"role": "system", "content": SYSTEM}] + history +
                 [{"role": "user", "content": f"Passages:\n{context}\n\nQuestion: {state['question']}"}])
-    answer=ask_llm(messages)
+    write = get_stream_writer()
+    answer = ask_llm(messages, on_token=lambda piece: write({"token": piece}))
     entry=f"generate: answered from {len(state['documents'])} papers"
     return {"answer": answer, "messages": [{"role": "assistant", "content": answer}],
             "tool_log": state["tool_log"] + [entry]}
