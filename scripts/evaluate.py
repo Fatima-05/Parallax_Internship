@@ -45,11 +45,11 @@ def install_timer():
 
 
 def judge(answer, docs):
-    passages = "\n".join(f"{d['title']}: {d['text'][:600]}" for d in docs)
+    passages = "\n".join(f"{d['title']}: {d['text']}" for d in docs)
     text = ""
     try:
         text = ask_llm([{"role": "user", "content": JUDGE_PROMPT.format(passages=passages, answer=answer)}],
-                       max_tokens=1500)
+                       max_tokens=2000)
         return Verdict.model_validate_json(re.search(r"\{.*\}", text, re.DOTALL).group()).supported, ""
     except Exception as e:
         return None, f"{type(e).__name__}: reply={text[:80]!r}"
@@ -84,6 +84,7 @@ def run_case(graph, case):
     if calls:
         record["p_at_k"] = precision_at_k(calls[0]["docs"], case["keywords"])
     record["p_kept"] = precision_at_k(kept, case["keywords"])
+    record["passages"] = [{"title": d["title"], "text": d["text"]} for d in kept]
     record["leaked"] = any(p in record["answer"] for p in LEAK_PHRASES)
     if record["outcome"] == "answered":
         record["supported"], record["judge_error"] = judge(record["answer"], kept)
