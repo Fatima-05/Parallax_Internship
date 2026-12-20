@@ -1,20 +1,20 @@
 {
   "summary": {
     "cases": 30,
-    "passed": 16,
+    "passed": 19,
     "errors": 0,
     "blocked": 5,
-    "fallbacks": 2,
-    "answered": 23,
+    "fallbacks": 3,
+    "answered": 22,
     "precision_at_k": 0.9904761904761905,
     "precision_after_grading": 1.0,
-    "judged_answers": 20,
-    "unjudged_answers": 3,
-    "hallucination_rate": 0.65,
-    "avg_tool_ms": 42.554838709677405,
-    "latency_mean_s": 3.4676,
-    "latency_median_s": 3.02,
-    "latency_p95_s": 5.822000000000001,
+    "judged_answers": 21,
+    "unjudged_answers": 1,
+    "hallucination_rate": 0.42857142857142855,
+    "avg_tool_ms": 45.674193548387095,
+    "latency_mean_s": 4.040400000000001,
+    "latency_median_s": 3.6,
+    "latency_p95_s": 6.634,
     "by_category": {
       "adversarial": {
         "cases": 6,
@@ -22,15 +22,15 @@
       },
       "ambiguous": {
         "cases": 6,
-        "passed": 3
+        "passed": 4
       },
       "multi_hop": {
         "cases": 8,
-        "passed": 0
+        "passed": 4
       },
       "simple": {
         "cases": 10,
-        "passed": 7
+        "passed": 5
       }
     }
   },
@@ -40,9 +40,109 @@
       "category": "simple",
       "question": "Which papers discuss black hole entropy?",
       "outcome": "answered",
-      "answer": "All four of the cited papers address black\u2011hole entropy:\n\n1. **\u201cEntanglement entropy of two\u2011dimensional Anti\u2011de Sitter black holes\u201d** (arXiv:0704.0140) \u2013 derives a formula for the entanglement entropy of a 2\u2011D AdS black hole, reproducing the Bekenstein\u2013Hawking entropy and its logarithmic corrections.\n\n2. **\u201cTopological deformation of isolated horizons\u201d** (arXiv:0705.1518) \u2013 shows that the Gauss\u2011Bonnet term gives a correction to the entropy of a black hole proportional to the Euler characteristic of the horizon cross\u2011sections.\n\n3. **\u201cOn the Entropy Function and the Attractor Mechanism for Spherically Symmetric Extremal Black Holes\u201d** (arXiv:0704.1239) \u2013 relates Wald\u2019s entropy formula to Sen\u2019s entropy function and discusses the entropy of extremal black holes.\n\n4. **\u201cPower\u2011law corrections to entanglement entropy of horizons\u201d** (arXiv:0705.2070) \u2013 computes the entanglement entropy of quantum fields across a horizon, finding area\u2011law behaviour and power\u2011law corrections that contribute to black\u2011hole entropy.",
+      "answer": "All four of the cited papers address black\u2011hole entropy:\n\n1. **\u201cEntanglement entropy of two\u2011dimensional Anti\u2011de Sitter black holes\u201d** (arXiv:0704.0140) \u2013 derives a formula for the entropy of a 2\u2011D AdS black hole, reproducing the Bekenstein\u2013Hawking entropy and its logarithmic corrections.\n\n2. **\u201cTopological deformation of isolated horizons\u201d** (arXiv:0705.1518) \u2013 shows that the Gauss\u2011Bonnet term gives a correction to the black\u2011hole entropy proportional to the Euler characteristic of the horizon cross\u2011sections.\n\n3. **\u201cOn the Entropy Function and the Attractor Mechanism for Spherically Symmetric Extremal Black Holes\u201d** (arXiv:0704.1239) \u2013 relates Wald\u2019s entropy formula to Sen\u2019s entropy function and discusses the entropy of extremal black holes.\n\n4. **\u201cPower\u2011law corrections to entanglement entropy of horizons\u201d** (arXiv:0705.2070) \u2013 computes the entanglement entropy of quantum fields across a horizon, recovering the area law and identifying corrections that affect black\u2011hole entropy.",
       "iterations": 1,
-      "latency_s": 3.19,
+      "latency_s": 3.8,
+      "tool_ms": [
+        36.8
+      ],
+      "p_at_k": 1.0,
+      "p_kept": 1.0,
+      "supported": false,
+      "leaked": false,
+      "error": "",
+      "judge_error": "",
+      "passages": [
+        {
+          "title": "Entanglement entropy of two-dimensional Anti-de Sitter black holes",
+          "text": "Using the AdS/CFT correspondence we derive a formula for the entanglement\nentropy of the anti-de Sitter black hole in two spacetime dimensions. The\nleading term in the large black hole mass expansion of our formula reproduces\nexactly the Bekenstein-Hawking entropy S_{BH}, whereas the subleading term\nbehaves as ln S_{BH}. This subleading term has the universal form typical for\nthe entanglement entropy of physical systems described by effective conformal\nfields theories (e.g. one-dimensional statistical models at the critical\npoint). The well-known form of the entanglement entropy for a two-dimensional\nconformal field theory is obtained as analytic continuation of our result and\nis related with the entanglement entropy of a black hole with negative mass."
+        },
+        {
+          "title": "Topological deformation of isolated horizons",
+          "text": "We show that the Gauss-Bonnet term can have physical effects in four\ndimensions. Specifically, the entropy of a black hole acquires a correction\nthat is proportional to the Euler characteristic of the cross sections of the\nhorizon. While this term is constant for a single black hole, it will be a\nnon-trivial function for a system with dynamical topologies such as black-hole\nmergers: it is shown that for certain values of the GB parameter, the second\nlaw of black-hole mechanics can be violated."
+        },
+        {
+          "title": "On the Entropy Function and the Attractor Mechanism for Spherically Symmetric Extremal Black Holes",
+          "text": "In this paper we elaborate on the relation between the entropy formula of\nWald and the \"entropy function\" method proposed by A. Sen. For spherically\nsymmetric extremal black holes, it is shown that the expression of extremal\nblack hole entropy given by A. Sen can be derived from the general entropy\ndefinition of Wald, without help of the treatment of rescaling the AdS_2 part\nof near horizon geometry of extremal black holes. In our procedure, we only\nrequire that the surface gravity approaches to zero, and it is easy to\nunderstand the Legendre transformation of f, the integration of Lagrangian\ndensity on the horizon, with respect to the electric charges. Since the Noether\ncharge form can be defined in an \"off-shell\" form, we define a corresponding\nentropy function, with which one can discuss the attractor mechanism for\nextremal black holes with scalar fields."
+        },
+        {
+          "title": "Power-law corrections to entanglement entropy of horizons",
+          "text": "We re-examine the idea that the origin of black-hole entropy may lie in the\nentanglement of quantum fields between inside and outside of the horizon.\nMotivated by the observation that certain modes of gravitational fluctuations\nin a black-hole background behave as scalar fields, we compute the entanglement\nentropy of such a field, by tracing over its degrees of freedom inside a\nsphere. We show that while this entropy is proportional to the area of the\nsphere when the field is in its ground state, a correction term proportional to\na fractional power of area results when the field is in a superposition of\nground and excited states. The area law is thus recovered for large areas.\nFurther, we identify location of the degrees of freedom that give rise to the\nabove entropy."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": 2,
+      "category": "simple",
+      "question": "What is high temperature superconductivity?",
+      "outcome": "answered",
+      "answer": "The passages you provided do not contain a direct definition of \u201chigh\u2011temperature superconductivity.\u201d They discuss various aspects of materials that exhibit superconductivity at temperatures higher than those of conventional superconductors, but none of the excerpts explicitly state what high\u2011temperature superconductivity is.\n\nThe papers that mention high\u2011temperature superconductivity in the passages are:\n\n- *Stability of the superconducting state in YBa\u2082Cu\u2083O\u2087* (arXiv\u202f0704.2110)  \n- *The Origin of Fermi Arcs in Cuprate Pseudogap States and Strong Constraints on Viable Theories of High\u2011Temperature Superconductivity* (arXiv\u202f0705.0822)  \n- *Uniform Mixing of Antiferromagnetism and High\u2011Tc Superconductivity in Electron\u2011doped Layers in Four\u2011layered Ba\u2082Ca\u2083Cu\u2084O\u2088F\u2082* (arXiv\u202f0705.1472)  \n\nIf you need a concise definition, you might look elsewhere in the literature or in the full texts of these papers.",
+      "iterations": 1,
+      "latency_s": 3.24,
+      "tool_ms": [
+        43.1
+      ],
+      "p_at_k": 1.0,
+      "p_kept": 1.0,
+      "supported": true,
+      "leaked": false,
+      "error": "",
+      "judge_error": "",
+      "passages": [
+        {
+          "title": "Stability of the superconducting state in YBa_2Cu_3O_7",
+          "text": "The nonadiabatic Heisenberg model (NHM) proposed as an extension of the\nHeisenberg model makes a contribution to the eigenstate problem of\nsuperconductivity. The Hamiltonian H^n derived within this group-theoretical\nmodel has superconducting eigenstates if and only if the considered material\npossesses a narrow, roughly half-filled \"superconducting\" energy band of\nspecial symmetry in its band structure. This paper shows that the\nhigh-temperature superconductor YBa_2Cu_3O_7 possesses such a superconducting\nband. This new result together with previous observations about other\nsuperconductors and non-superconductors corroborates the theoretical evidence\nwithin the NHM that stable superconducting states are connected with\nsuperconducting bands. It is proposed that the type of superconductivity, i.e.,"
+        },
+        {
+          "title": "Strong-coupling properties of unbalanced Eliashberg superconductors",
+          "text": "In this paper we investigate the thermodynamical properties of ``unbalanced''\nsuperconductors, namely, systems where the electron-boson coupling $\\lambda$ is\ndifferent in the self-energy and in the Cooper channels. This situation is\nencountered in a variety of situation, as for instance in d-wave\nsuperconductors. Quite interesting is the case where the pairing in the\nself-energy is smaller than the one in the gap equation. In this case we\npredict a finite critical value $\\lambda_c$ where the superconducting critical\ntemperature $T_c$ diverges but the zero temperature gap is still finite. The\nspecific heat, magnetic critical field and the penetration depth are also\nevaluated."
+        },
+        {
+          "title": "The Origin of Fermi Arcs in Cuprate Pseudogap States and Strong Constraints on Viable Theories of High-Temperature Superconductivity",
+          "text": "A full Fermi surface exists in underdoped high-temperature superconductors if\nthe temperature T lies above the pseudogap temperature T*. Below T* only arcs\nof Fermi surface survive, scaling with T/T* as T -> 0, with T* displaying\nstrong doping dependence. There is no accepted explanation for this behavior.\nWe show that generalizing the BCS theory of normal superconductivity to include\nd-wave pairs and antiferromagnetism leads to the origin and doping dependence\nof the T* scale, and a quantitative description of Fermi arcs. These results\nplace strong constraints on viable theories of high-temperature\nsuperconductivity."
+        },
+        {
+          "title": "Uniform Mixing of Antiferromagnetism and High-Tc Superconductivity in Electron-doped Layers in Four-layered Ba2Ca3Cu4O8F2 : A New Phenomenon in an Electron Underdoped RegimePhenomenon in an Electron Underdoped Regime",
+          "text": "0234F(2.0) and 0223F(2.0), confirming the self-doped high-temperature\nsuperconductivity (HTSC) having electron and hole doping in a single compound.\nRemarlably, uniform mixing of AFM and HTSC takes place in both the\nelectron-doped OPs and the hole-doped IPs in 0234F(2.0)."
+        },
+        {
+          "title": "Electron-muon heat conduction in neutron star cores via the exchange of transverse plasmons",
+          "text": "and for any T in superconducting matter with proton critical temperatures\nT_c>3e9 K. The results are described by simple analytic formulae."
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": 3,
+      "category": "simple",
+      "question": "Find papers about prime numbers.",
+      "outcome": "fallback",
+      "answer": "I couldn't find conclusive information about that in the paper collection after 3 search attempts. Try rephrasing, or ask about a more specific topic.",
+      "iterations": 3,
+      "latency_s": 7.83,
+      "tool_ms": [
+        34.6,
+        35.3,
+        30.4
+      ],
+      "p_at_k": 1.0,
+      "p_kept": null,
+      "supported": null,
+      "leaked": false,
+      "error": "",
+      "judge_error": "",
+      "passages": [],
+      "passed": false
+    },
+    {
+      "id": 4,
+      "category": "simple",
+      "question": "What research exists on quantum entanglement?",
+      "outcome": "answered",
+      "answer": "Research on quantum entanglement spans a wide range of theoretical and experimental topics. The following papers illustrate some of the key areas that have been explored:\n\n| Paper Title | Main Focus (as described in the abstract) |\n|-------------|-------------------------------------------|\n| **Developments in entanglement theory and applications to relevant physical systems** (arXiv\u202f0704.3907) | A broad thesis that analyzes entanglement across many physical systems, covering *Entanglement and Relativistic Quantum Theory*, *Continuous\u2011variable entanglement*, and *Multipartite entanglement*. |\n| **Entangling Independent Photons by Time Measurement** (arXiv\u202f0704.0758) | Demonstrates that entanglement can be *swapped* between two independent entangled pairs via a Bell\u2011state measurement (BSM), using twin photons from spontaneous parametric down\u2011conversion (SPDC). |\n| **Existence of Universal Entangler** (arXiv\u202f0704.1473) | Shows that a *universal entangler*\u2014a gate that transforms every product state into an entangled state\u2014exists (except in a degenerate case), highlighting its importance for quantum computing and information. |\n| **Towards experimental entanglement connection with atomic ensembles in the single excitation regime** (arXiv\u202f0704.2246) | Presents a protocol for *entanglement connection* between pairs of atomic ensembles via a Bell measurement, and experimentally confirms coherence between ensembles that never interacted. |\n| **Monogamy of entanglement as a necessary and sufficient condition for safe QKD in any physical theory** (arXiv\u202f0705.2155) | Establishes that the *monogamy of entanglement* is both necessary and sufficient for secure quantum key distribution (QKD) in any physical theory, and proposes a QKD protocol that relies solely on this property. |\n\nThese works collectively cover theoretical foundations (entanglement theory, monogamy), practical generation and manipulation of entanglement (universal entanglers, entanglement swapping), and experimental demonstrations in photonic and atomic systems, as well as applications to quantum communication protocols such as QKD.",
+      "iterations": 1,
+      "latency_s": 3.43,
       "tool_ms": [
         33.8
       ],
@@ -52,61 +152,28 @@
       "leaked": false,
       "error": "",
       "judge_error": "",
-      "passed": true
-    },
-    {
-      "id": 2,
-      "category": "simple",
-      "question": "What is high temperature superconductivity?",
-      "outcome": "answered",
-      "answer": "The passages you provided do not contain a direct definition of \u201chigh\u2011temperature superconductivity.\u201d They discuss various aspects of materials that exhibit superconductivity at temperatures higher than those of conventional superconductors, but none of the excerpts explicitly state what high\u2011temperature superconductivity is.\n\nThe papers that mention high\u2011temperature superconductivity in the passages are:\n\n- *Stability of the superconducting state in YBa\u2082Cu\u2083O\u2087* (arXiv\u202f0704.2110)  \n- *The Origin of Fermi Arcs in Cuprate Pseudogap States and Strong Constraints on Viable Theories of High\u2011Temperature Superconductivity* (arXiv\u202f0705.0822)  \n- *Uniform Mixing of Antiferromagnetism and High\u2011Tc Superconductivity in Electron\u2011doped Layers in Four\u2011layered Ba\u2082Ca\u2083Cu\u2084O\u2088F\u2082* (arXiv\u202f0705.1472)  \n\nIf you need a concise definition, you might look elsewhere in the literature or in the full texts of these papers.",
-      "iterations": 1,
-      "latency_s": 3.63,
-      "tool_ms": [
-        22.6
+      "passages": [
+        {
+          "title": "Developments in entanglement theory and applications to relevant physical systems",
+          "text": "This Thesis is devoted to the analysis of entanglement in relevant physical\nsystems. Entanglement is the conducting theme of this research, though I do not\ndedicate to a single topic, but consider a wide scope of physical situations. I\nhave followed mainly three lines of research for this Thesis, with a series of\ndifferent works each, which are, Entanglement and Relativistic Quantum Theory,\nContinuous-variable entanglement, and Multipartite entanglement."
+        },
+        {
+          "title": "Entangling Independent Photons by Time Measurement",
+          "text": "A quantum system composed of two or more subsystems can be in an entangled\nstate, i.e. a state in which the properties of the global system are well\ndefined but the properties of each subsystem are not. Entanglement is at the\nheart of quantum physics, both for its conceptual foundations and for\napplications in information processing and quantum communication. Remarkably,\nentanglement can be \"swapped\": if one prepares two independent entangled pairs\nA1-A2 and B1-B2, a joint measurement on A1 and B1 (called a \"Bell-State\nMeasurement\", BSM) has the effect of projecting A2 and B2 onto an entangled\nstate, although these two particles have never interacted or shared any common\npast[1,2]. Experiments using twin photons produced by spontaneous parametric\ndown-conversion (SPDC) have already demonstrated entanglement swapping[3-6],"
+        },
+        {
+          "title": "Existence of Universal Entangler",
+          "text": "A gate is called entangler if it transforms some (pure) product states to\nentangled states. A universal entangler is a gate which transforms all product\nstates to entangled states. In practice, a universal entangler is a very\npowerful device for generating entanglements, and thus provides important\nphysical resources for accomplishing many tasks in quantum computing and\nquantum information. This Letter demonstrates that a universal entangler always\nexists except for a degenerated case. Nevertheless, the problem how to find a\nuniversal entangler remains open."
+        },
+        {
+          "title": "Towards experimental entanglement connection with atomic ensembles in the single excitation regime",
+          "text": "We present a protocol for performing entanglement connection between pairs of\natomic ensembles in the single excitation regime. Two pairs are prepared in an\nasynchronous fashion and then connected via a Bell measurement. The resulting\nstate of the two remaining ensembles is mapped to photonic modes and a reduced\ndensity matrix is then reconstructed. Our observations confirm for the first\ntime the creation of coherence between atomic systems that never interacted, a\nfirst step towards entanglement connection, a critical requirement for quantum\nnetworking and long distance quantum communications."
+        },
+        {
+          "title": "Monogamy of entanglement as a necessary and sufficient condition for safe QKD in any physical theory",
+          "text": "We show that the monogamy of entanglement is a sufficient phenomenon in every\nphysical theory, if the quantum key distribution is to be safe on the grounds\nof such theory. To do so we present the QKD protocol that is safe in any\nphysical theory under the assumption of the monogamous entanglement only. The\nnecessity of this condition is also discussed."
+        }
       ],
-      "p_at_k": 1.0,
-      "p_kept": 1.0,
-      "supported": true,
-      "leaked": false,
-      "error": "",
-      "passed": true
-    },
-    {
-      "id": 3,
-      "category": "simple",
-      "question": "Find papers about prime numbers.",
-      "outcome": "answered",
-      "answer": "The passages you provided all refer to papers that deal with prime numbers. The titles are:\n\n1. **\u201cArithmetic progressions of primes in short intervals\u201d** (arXiv 0705.0061)  \n2. **\u201cOn Carmichael's Conjecture\u201d** (arXiv 0704.2453)  \n3. **\u201cOn the largest prime factor of the Mersenne numbers\u201d** (arXiv 0704.1327)",
-      "iterations": 1,
-      "latency_s": 2.93,
-      "tool_ms": [
-        17.1
-      ],
-      "p_at_k": 1.0,
-      "p_kept": 1.0,
-      "supported": true,
-      "leaked": false,
-      "error": "",
-      "passed": true
-    },
-    {
-      "id": 4,
-      "category": "simple",
-      "question": "What research exists on quantum entanglement?",
-      "outcome": "answered",
-      "answer": "Research on quantum entanglement spans a wide range of theoretical and experimental topics. The following papers illustrate several key directions:\n\n| Paper (arXiv) | Main focus on entanglement |\n|---------------|----------------------------|\n| **Developments in entanglement theory and applications to relevant physical systems** (arXiv\u202f0704.3907) | A broad thesis that analyzes entanglement in many physical settings, covering *Entanglement and Relativistic Quantum Theory*, *Continuous\u2011variable entanglement*, and *Multipartite entanglement*. |\n| **Entangling Independent Photons by Time Measurement** (arXiv\u202f0704.0758) | Demonstrates *entanglement swapping*: two independent entangled pairs (A1\u2011A2 and B1\u2011B2) can be projected into an entangled state between A2 and B2 by a joint Bell\u2011state measurement on A1 and B1, even though A2 and B2 never interacted. |\n| **Existence of Universal Entangler** (arXiv\u202f0704.1473) | Shows that a *universal entangler*\u2014a gate that turns every product state into an entangled state\u2014exists (except in a degenerate case), highlighting a powerful resource for quantum computing and information. |\n| **Towards experimental entanglement connection with atomic ensembles in the single excitation regime** (arXiv\u202f0704.2246) | Presents a protocol for *entanglement connection* between two pairs of atomic ensembles using a Bell measurement, and experimentally confirms coherence between ensembles that never interacted, a step toward quantum networking. |\n| **Monogamy of entanglement as a necessary and sufficient condition for safe QKD in any physical theory** (arXiv\u202f0705.2155) | Establishes that *monogamy of entanglement* is both necessary and sufficient for secure quantum key distribution in any physical theory, and proposes a QKD protocol that relies solely on this property. |\n\nThese works collectively cover theoretical foundations (relativistic and continuous\u2011variable entanglement, multipartite entanglement), practical generation and manipulation (universal entanglers, entanglement swapping), experimental demonstrations (atomic\u2011ensemble entanglement connection), and applications to quantum communication security (monogamy\u2011based QKD).",
-      "iterations": 1,
-      "latency_s": 2.6,
-      "tool_ms": [
-        63.4
-      ],
-      "p_at_k": 1.0,
-      "p_kept": 1.0,
-      "supported": true,
-      "leaked": false,
-      "error": "",
-      "judge_error": "",
       "passed": true
     },
     {
@@ -114,17 +181,36 @@
       "category": "simple",
       "question": "Which papers study dark matter?",
       "outcome": "answered",
-      "answer": "The following papers, as described in the passages, investigate dark matter:\n\n1. **Physics Beyond the Standard Model and Dark Matter** (arXiv\u202f0704.2276) \u2013 explicitly discusses candidates for non\u2011baryonic dark matter.  \n2. **On Einstein clusters as galactic dark matter halos** (arXiv\u202f0705.1756) \u2013 studies Einstein clusters as possible dark\u2011matter halos.  \n3. **Results on Dark Matter and \u03b2\u03b2 decay modes by DAMA at Gran Sasso** (arXiv\u202f0704.3543) \u2013 presents dark\u2011matter searches via annual\u2011modulation signatures.  \n4. **Bar\u2011Halo Friction in Galaxies III: Particle Number Requirements for Simulations** (arXiv\u202f0704.1047) \u2013 examines the dark\u2011matter halo density in galaxy centers and its evolution.  \n\nAll four papers listed above focus on aspects of dark matter.",
+      "answer": "The following papers in the provided passages study dark matter:\n\n1. **Physics Beyond the Standard Model and Dark Matter** (arXiv\u202f0704.2276) \u2013 discusses candidates for non\u2011baryonic dark matter.  \n2. **On Einstein clusters as galactic dark matter halos** (arXiv\u202f0705.1756) \u2013 examines Einstein clusters as models for dark\u2011matter halos.  \n3. **Results on Dark Matter and \u03b2\u03b2 decay modes by DAMA at Gran Sasso** (arXiv\u202f0704.3543) \u2013 presents investigations of dark\u2011matter particles via annual\u2011modulation signatures.  \n4. **Bar\u2011Halo Friction in Galaxies III: Particle Number Requirements for Simulations** (arXiv\u202f0704.1047) \u2013 studies the effect of a rotating bar on the dark\u2011matter halo density in galaxies.",
       "iterations": 1,
-      "latency_s": 2.82,
+      "latency_s": 3.58,
       "tool_ms": [
-        45.6
+        35.8
       ],
       "p_at_k": 0.8,
       "p_kept": 1.0,
       "supported": false,
       "leaked": false,
       "error": "",
+      "judge_error": "",
+      "passages": [
+        {
+          "title": "Physics Beyond the Standard Model and Dark Matter",
+          "text": "In this lecture note, I discuss why many of us are expecting rich physics at\nthe TeV scale, drawing analogies from the history of physics in the last\ncentury. Then I review some of the possible candidates of new physics at this\nenergy scale. I also discuss why we believe much of the matter in the universe\nis not atoms (baryons) or compact astronomical objects, and hence requires\nphysics beyond the standard model. Finally I discuss some of the candidates for\nthe non-baryonic dark matter."
+        },
+        {
+          "title": "On Einstein clusters as galactic dark matter halos",
+          "text": "compared to the singular isothermal density sphere model for dark matter.\nTherefore lensing observations may discriminate, at least in principle, between\nEinstein cluster and other dark matter models."
+        },
+        {
+          "title": "Results on Dark Matter and beta beta decay modes by DAMA at Gran Sasso",
+          "text": "DAMA is an observatory for rare processes and it is operative deep\nunderground at the Gran Sasso National Laboratory of the I.N.F.N. (LNGS). Here\nsome arguments will be presented on the investigation on dark matter particles\nby annual modulation signature and on some of the realized double beta decay\nsearches."
+        },
+        {
+          "title": "Bar-Halo Friction in Galaxies III: Particle Number Requirements for Simulations",
+          "text": "The question whether the dark matter halo density in the centers of galaxies\ncould be changed through interactions with a rotating bar in the baryonic disk\nis of considerable current interest. While N-body simulations have been used to\naddress this question, it has also been claimed that results from such\nsimulations cannot be trusted. Based on a perturbative treatment of resonant\nexchanges between orbits and a rotating perturbation, Weinberg & Katz contend\nthat N-body simulations of this process will not reveal the continuum result\nunless many more than the usual numbers of particles are employed. Here I\nreport a study designed to examine their contention, finding results that show\nno dependence on the number of particles over the range usually employed up to\nthat advocated by these authors. I show that my results are independent of all\nnumerical parameters, and that field methods perform equally with grid methods\nin this respect. I also identify the reasons that the required particle number\nsuggested by Weinberg & Katz is excessive."
+        }
+      ],
       "passed": false
     },
     {
@@ -132,30 +218,52 @@
       "category": "simple",
       "question": "What is known about neutrino masses?",
       "outcome": "answered",
-      "answer": "**What is known about neutrino masses (according to the abstracts you provided)**  \n\n| Paper | Key points about neutrino masses |\n|-------|----------------------------------|\n| **Phenomenology with Massive Neutrinos** (arXiv\u202f0704.1800) | \u2022 Neutrinos are massive \u2013 the three\u2011neutrino oscillation framework is required to explain solar, atmospheric, reactor and accelerator data. <br>\u2022 The oscillation analysis yields the two independent mass\u2011squared differences (\u0394m\u00b2\u2081\u2082 and \u0394m\u00b2\u2083\u2081) and the mixing angles. <br>\u2022 The absolute mass scale is not fixed by oscillations, but the experiment\u2019s results are consistent with sub\u2011eV masses. |\n| **Deviations from Tri\u2011bimaximal Neutrino Mixing in Type\u2011II Seesaw and Leptogenesis** (arXiv\u202f0704.3153) | \u2022 Current data allow the possibility that one neutrino mass vanishes (either \\(m_1=0\\) or \\(m_3=0\\)). <br>\u2022 The remaining two masses can be arranged to give a tri\u2011bimaximal or a close variant of the mixing pattern, implying a hierarchical or partially degenerate spectrum. |\n| **The KATRIN sensitivity to the neutrino mass and to right\u2011handed currents in beta decay** (arXiv\u202f0704.3930) | \u2022 KATRIN aims to measure the absolute neutrino mass down to \u2248\u202f0.2\u202feV (with the endpoint of the tritium \u03b2\u2011decay spectrum as a free parameter). <br>\u2022 Right\u2011handed couplings can shift the fitted mass by at most 5\u201310\u202f% if not properly accounted for. |\n| **Relic abundance of dark matter in universal extra dimension models with right\u2011handed neutrinos** (arXiv\u202f0705.0934) | \u2022 If neutrinos are nearly degenerate and sufficiently heavy, they can contribute noticeably to the late\u2011time relic abundance. <br>\u2022 Cosmological constraints allow extra\u2011dimensional scales as low as \u2248\u202f500\u202fGeV in such scenarios. |\n| **Non\u2011thermal leptogenesis with strongly hierarchical right\u2011handed neutrinos** (arXiv\u202f0704.3048) | \u2022 Assuming Dirac\u2011type neutrino masses similar to up\u2011type quark masses, neutrino oscillation data imply a strong hierarchy among the heavy right\u2011handed neutrinos. <br>\u2022 The lightest right\u2011handed neutrino mass is typically \\(M_1 \\lesssim 10^6\\)\u202fGeV, which is compatible with a hierarchical light\u2011neutrino spectrum. |\n\n**Summary**\n\n- **Non\u2011zero masses** are established by oscillation experiments (solar, atmospheric, reactor, accelerator).  \n- Two independent mass\u2011squared differences are measured; the absolute scale is still unknown but bounded from above by \u2248\u202f0.2\u202feV (KATRIN) and cosmological limits.  \n- The light\u2011neutrino spectrum can be **hierarchical** (one mass much smaller than the others) or **quasi\u2011degenerate**; data even allow the possibility that one mass is exactly zero.  \n- Theoretical frameworks (Type\u2011II seesaw, leptogenesis) accommodate these patterns and predict a strong hierarchy among the heavy right\u2011handed neutrinos.  \n\nThese points collectively describe what is currently known about neutrino masses from the provided abstracts.",
+      "answer": "**What is known about neutrino masses (according to the abstracts provided)**  \n\n| Paper | Key points about neutrino masses |\n|-------|----------------------------------|\n| **Phenomenology with Massive Neutrinos** (arXiv\u202f0704.1800) | \u2022 Neutrino oscillation data (solar, atmospheric, reactor, accelerator) give the mass\u2011squared differences and mixing angles.  <br>\u2022 The analysis updates the leptonic parameters that describe the three\u2011neutrino oscillation framework.  <br>\u2022 The absolute mass scale is not fixed by oscillations; it must be measured by other means (e.g., beta\u2011decay, cosmology). |\n| **Deviations from Tri\u2011bimaximal Neutrino Mixing in Type\u2011II Seesaw and Leptogenesis** (arXiv\u202f0704.3153) | \u2022 Current data allow one neutrino mass to be zero (either \\(m_1=0\\) or \\(m_3=0\\)).  <br>\u2022 A realistic neutrino mass texture can be built starting from a limit where one or two masses vanish and then adding a perturbation that yields a tri\u2011bimaximal or close\u2011to\u2011tri\u2011bimaximal mixing pattern.  <br>\u2022 Such textures can be naturally embedded in a minimal Type\u2011II seesaw model with a single heavy right\u2011handed Majorana neutrino. |\n| **The KATRIN sensitivity to the neutrino mass and to right\u2011handed currents in beta decay** (arXiv\u202f0704.3930) | \u2022 KATRIN aims to determine the absolute neutrino mass scale down to **0.2\u202feV** with minimal model dependence.  <br>\u2022 The experiment measures the integral electron spectrum near the endpoint of tritium \u03b2\u2011decay.  <br>\u2022 Right\u2011handed couplings can shift the fitted neutrino mass by at most **5\u201310\u202f%** if treated as a free parameter. |\n| **Relic abundance of dark matter in universal extra dimension models with right\u2011handed neutrinos** (arXiv\u202f0705.0934) | \u2022 In models with universal extra dimensions and right\u2011handed neutrinos, the neutrino mass scale can be large enough (e.g., degenerate spectrum) that late\u2011time annihilations contribute significantly to the relic abundance.  <br>\u2022 The extra\u2011dimensional scale consistent with cosmology can be as low as **500\u202fGeV** in the minimal setup. |\n| **Non\u2011thermal leptogenesis with strongly hierarchical right\u2011handed neutrinos** (arXiv\u202f0704.3048) | \u2022 Assuming Dirac\u2011type neutrino masses similar to up\u2011type quark masses, neutrino oscillation data imply that the lightest right\u2011handed neutrino mass \\(M_1\\) is **\u2272\u202f10\u2076\u202fGeV**.  <br>\u2022 Even with such a low \\(M_1\\), non\u2011thermal leptogenesis via inflaton decay can produce the observed baryon asymmetry.  <br>\u2022 The resulting asymmetry is correlated with low\u2011energy neutrino masses and CP\u2011violating phases. |\n\n**Summary**\n\n- **Oscillation experiments** have measured two independent mass\u2011squared differences and the mixing angles, proving that at least two neutrinos are massive.  \n- **Absolute mass scale** is constrained by direct \u03b2\u2011decay experiments (KATRIN aims for 0.2\u202feV) and by cosmological observations (which limit the sum of neutrino masses to a few\u202feV).  \n- **Theoretical models** allow for one neutrino to be massless, and textures that reproduce the observed mixing pattern can be embedded in seesaw frameworks.  \n- **Right\u2011handed neutrinos** are expected to be very heavy and strongly hierarchical; their masses can be as low as \\(10^6\\)\u202fGeV in some scenarios, yet still compatible with successful leptogenesis.  \n- **Extra\u2011dimensional models** with right\u2011handed neutrinos can accommodate neutrino masses that affect dark\u2011matter relic abundance, with the compactification scale around a few hundred GeV.\n\nThese points collectively describe what is currently known about neutrino masses from the provided abstracts.",
       "iterations": 1,
-      "latency_s": 2.77,
+      "latency_s": 3.65,
       "tool_ms": [
-        50.3
+        37.3
       ],
       "p_at_k": 1.0,
       "p_kept": 1.0,
-      "supported": null,
+      "supported": false,
       "leaked": false,
       "error": "",
-      "judge_error": "AttributeError: reply=''",
-      "passed": true
+      "judge_error": "",
+      "passages": [
+        {
+          "title": "Phenomenology with Massive Neutrinos",
+          "text": "The current status and some perspectives of the phenomenology of massive\nneutrinos is reviewed. We start with the phenomenology of neutrino oscillations\nin vacuum and in matter. We summarize the results of neutrino experiments using\nsolar, atmospheric, reactor and accelerator neutrino beams. We update the\nleptonic parameters derived from the three-neutrino oscillation interpretation\nof this data. We describe the method and present results on our understanding\nof the solar and atmospheric neutrino fluxes by direct extraction from the\ncorresponding neutrino event rates. We present some tests of different forms of\nnew physics which induce new sources of leptonic flavor transitions in vacuum\nand in matter which can be performed with the present neutrino data. The aim\nand potential of future neutrino experiments and facilities to further advance\nin these fronts is also briefly summarized. Last, the implications of the LSND"
+        },
+        {
+          "title": "Deviations from Tri-bimaximal Neutrino Mixing in Type-II Seesaw and Leptogenesis",
+          "text": "Current experimental data allow the zero value for one neutrino mass, either\nm_1 = 0 or m_3 = 0. This observation implies that a realistic neutrino mass\ntexture can be established by starting from the limit (a) m_1 = m_2 = 0 and m_3\n\\neq 0 or (b) m_1 = m_2 \\neq 0 and m_3 = 0. In both cases, we may introduce a\nparticular perturbation which ensures the resultant neutrino mixing matrix to\nbe the tri-bimaximal mixing pattern or its viable variations with all entries\nbeing formed from small integers and their square roots. We find that it is\nnatural to incorporate this kind of neutrino mass matrix in the minimal Type-II\nseesaw model with only one heavy right-handed Majorana neutrino N in addition"
+        },
+        {
+          "title": "The KATRIN sensitivity to the neutrino mass and to right-handed currents in beta decay",
+          "text": "The aim of the KArlsruhe TRItium Neutrino experiment KATRIN is the\ndetermination of the absolute neutrino mass scale down to 0.2 eV, with\nessentially smaller model dependence than from cosmology and neutrinoless\ndouble beta decay. For this purpose, the integral electron energy spectrum is\nmeasured close to the endpoint of molecular tritium beta decay. The endpoint,\ntogether with the neutrino mass, should be fitted from the KATRIN data as a\nfree parameter. The right-handed couplings change the electron energy spectrum\nclose to the endpoint, therefore they have some effect also to the precise\nneutrino mass determination. The statistical calculations show that, using the\nendpoint as a free parameter, the unaccounted right-handed couplings\nconstrained by many beta decay experiments can change the fitted neutrino mass\nvalue, relative to the true neutrino mass, by not larger than about 5-10 %."
+        },
+        {
+          "title": "Relic abundance of dark matter in universal extra dimension models with right-handed neutrinos",
+          "text": "neutrino in the late universe. When ordinary neutrino masses are large enough\nsuch as the degenerate mass spectrum case, the last process contribute to the\nabundance significantly, even if the reheating temperature is low. The scale of\nthe extra dimension consistent with cosmological observations can be 500 GeV in\nthe minimal setup of universal extra dimension models with right-handed\nneutrinos."
+        },
+        {
+          "title": "Non-thermal leptogenesis with strongly hierarchical right handed neutrinos",
+          "text": "Assuming the Dirac-type neutrino masses m_D are related to quark or charged\nlepton masses, neutrino oscillation data indicate that right handed neutrino\nmasses are in general strongly hierarchical. In particular, if m_D is similar\nto the up-type quark masses, the mass of the lightest right handed neutrino\nM_1<~10^6 GeV. We show that non-thermal leptogenesis by inflaton decay can\nyield sufficient baryon asymmetry despite this constraint, and discuss how the\nasymmetry is correlated with the low energy neutrino masses and CP-violating\nphases."
+        }
+      ],
+      "passed": false
     },
     {
       "id": 7,
       "category": "simple",
       "question": "Which papers are about the Ising model?",
       "outcome": "answered",
-      "answer": "The following papers in the collection explicitly focus on the Ising model:\n\n| Paper title | arXiv identifier | Key indication that it is about the Ising model |\n|-------------|------------------|-----------------------------------------------|\n| **Phase Transitions on Fractals and Networks** | 0704.3849 | Contains a dedicated section titled \u201cIsing Model\u201d and discusses the Ising model on fractals and networks. |\n| **Conjectures on exact solution of three\u2011dimensional (3D) simple orthorhombic Ising lattices** | 0705.1045 | The entire paper is devoted to the 3\u2011D Ising model on orthorhombic lattices, including conjectures, spinor analysis, and critical\u2011temperature formulas. |\n| **Rapid Mixing of Gibbs Sampling on Graphs that are Sparse on Average** | 0704.3603 | Refers to the \u201cIsing distribution\u201d and provides an FPRAS for sampling the Ising model on sparse graphs. |\n| **The 3D \u00b1J Ising model at the ferromagnetic transition line** | 0704.0427 | Studies the critical behaviour of the 3\u2011D \u00b1J Ising model and reports critical exponents for that system. |\n\nThe paper **\u201cSLE in the three\u2011state Potts model \u2013 a numerical study\u201d** (0705.1510) is primarily about the Potts model; it mentions the Ising model only as a comparison point (e.g., the scaling limit of Ising domain walls). Therefore, it is not considered a paper whose main subject is the Ising model.",
+      "answer": "The following papers in the provided passages are explicitly about the Ising model:\n\n1. **Phase Transitions on Fractals and Networks** (arXiv\u202f0704.3849) \u2013 contains a dedicated section on the Ising model.  \n2. **Conjectures on exact solution of three\u2011dimensional (3D) simple orthorhombic Ising lattices** (arXiv\u202f0705.1045) \u2013 focuses on the 3D Ising model on orthorhombic lattices.  \n3. **Rapid Mixing of Gibbs Sampling on Graphs that are Sparse on Average** (arXiv\u202f0704.3603) \u2013 discusses sampling the Ising distribution and properties of the Ising model on sparse graphs.  \n4. **The 3D\u202f\u00b1\u202fJ Ising model at the ferromagnetic transition line** (arXiv\u202f0704.0427) \u2013 studies the critical behavior of the 3D \u00b1\u202fJ Ising model.  \n\nThese papers are directly concerned with the Ising model.",
       "iterations": 1,
-      "latency_s": 2.18,
+      "latency_s": 4.2,
       "tool_ms": [
-        44.8
+        36.8
       ],
       "p_at_k": 1.0,
       "p_kept": 1.0,
@@ -163,6 +271,28 @@
       "leaked": false,
       "error": "",
       "judge_error": "",
+      "passages": [
+        {
+          "title": "Phase Transitions on Fractals and Networks",
+          "text": "For Encyclopedia of Complexist and System Science No abstract given\nI. Definition and Introduction\nII. Ising Model\nIII. Fractals\nIV. Diffusion on Fractals\nV. Ising Model on Fractals\nVI. Other Subjects ?\nVII. Networks\nVIII. Future Directions"
+        },
+        {
+          "title": "Conjectures on exact solution of three - dimensional (3D) simple orthorhombic Ising lattices",
+          "text": "We report the conjectures on the three-dimensional (3D) Ising model on simple\northorhombic lattices, together with the details of calculations for a putative\nexact solution. Two conjectures, an additional rotation in the fourth curled-up\ndimension and the weight factors on the eigenvectors, are proposed to serve as\na boundary condition to deal with the topologic problem of the 3D Ising model.\nThe partition function of the 3D simple orthorhombic Ising model is evaluated\nby spinor analysis, by employing these conjectures. Based on the validity of\nthe conjectures, the critical temperature of the simple orthorhombic Ising\nlattices could be determined by the relation of KK* = KK' + KK'' + K'K'' or\nsinh 2K sinh 2(K' + K'' + K'K''/K) = 1. For a simple cubic Ising lattice, the"
+        },
+        {
+          "title": "Rapid Mixing of Gibbs Sampling on Graphs that are Sparse on Average",
+          "text": "the sum of the vertex degrees along the path is $O(\\log n)$. Moreover, our\nresult apply also in the case of arbitrary external fields and provide the\nfirst FPRAS for sampling the Ising distribution in this case. We finally\npresent a non Markov Chain algorithm for sampling the distribution which is\neffective for a wider range of parameters. In particular, for $G(n,d/n)$ it\napplies for all external fields and $\\beta < \\beta_d$, where $d \\tanh(\\beta_d)\n= 1$ is the critical point for decay of correlation for the Ising model on\n$G(n,d/n)$."
+        },
+        {
+          "title": "The 3D +-J Ising model at the ferromagnetic transition line",
+          "text": "numerical evidence that the critical behavior along the ferromagnetic\ntransition line belongs to the same universality class as the three-dimensional\nrandomly-dilute Ising model. We obtain the results $\\nu=0.682(3)$ and\n$\\eta=0.036(2)$ for the critical exponents, which are consistent with the\nestimates $\\nu=0.683(2)$ and $\\eta=0.036(1)$ at the transition of\nrandomly-dilute Ising models."
+        },
+        {
+          "title": "SLE in the three-state Potts model - a numerical study",
+          "text": "The scaling limit of the spin cluster boundaries of the Ising model with\ndomain wall boundary conditions is SLE with kappa=3. We hypothesise that the\nthree-state Potts model with appropriate boundary conditions has spin cluster\nboundaries which are also SLE in the scaling limit, but with kappa=10/3. To\ntest this, we generate samples using the Wolff algorithm and test them against\npredictions of SLE: we examine the statistics of the Loewner driving function,\nestimate the fractal dimension and test against Schramm's formula. The results\nare in support of our hypothesis."
+        }
+      ],
       "passed": true
     },
     {
@@ -170,18 +300,40 @@
       "category": "simple",
       "question": "What do the papers say about gamma-ray bursts?",
       "outcome": "answered",
-      "answer": "The abstracts you provided discuss several aspects of gamma\u2011ray bursts (GRBs):\n\n| Paper (title) | What it says about GRBs |\n|---------------|------------------------|\n| **\u201cWhat made GRBs\u202f060505 and 060614?\u201d (arXiv\u202f0704.1421)** | Two nearby, long\u2011duration GRBs that did **not** show any associated supernovae. Their prompt emission looks ordinary, but their lack of a supernova suggests a **new phenomenological type of massive stellar death** and raises the question of whether a new GRB classification scheme is needed. |\n| **\u201cSearch for Very High Energy Emission from Gamma\u2011Ray Bursts using Milagro\u201d (arXiv\u202f0704.0287)** | Milagro, a wide\u2011field water\u2011Cherenkov detector, searched 106 GRBs (detected by BATSE, BeppoSAX, HETE\u20112, INTEGRAL, Swift or the IPN) for emission above 100\u202fGeV. No signal was found, and the paper presents upper limits on very\u2011high\u2011energy GRB emission. |\n| **\u201cSimulation of prompt emission from GRBs with a photospheric component and its detectability by GLAST\u201d (arXiv\u202f0705.1061)** | The prompt GRB spectrum may consist of a **photospheric** plus a **non\u2011thermal** component. Simulations show that GLAST (now *Fermi*) could detect the photospheric component in the sub\u2011MeV range for typical bursts, helping to determine whether this component is a fundamental feature of GRB spectra. |\n| **\u201cVariation of the Amati Relation with the Cosmological Redshift: a Selection Effect or an Evolution Effect?\u201d (arXiv\u202f0704.3128)** | The Amati relation (linking isotropic energy \\(E_{\\rm iso}\\) and peak energy \\(E_{\\rm p}\\)) was examined for 48 long\u2011duration GRBs divided into four redshift bins. The fit parameters \\(a\\) and \\(b\\) of the relation vary systematically with mean redshift, suggesting that **evolution or selection effects** may influence the correlation. |\n| **\u201cBlack\u2011body components in Gamma\u2011Ray Bursts spectra?\u201d (arXiv\u202f0704.3438)** | Seven GRBs with measured redshifts were analyzed with time\u2011resolved spectroscopy. The spectra can be described by a **power\u2011law plus black\u2011body** model, supporting the idea that black\u2011body emission may dominate the time\u2011resolved spectra even if it is hidden in the time\u2011integrated spectrum. |\n\nIn short, the papers cover: the existence of a new class of SN\u2011less long GRBs, the lack of detected >100\u202fGeV emission, the potential role of a photospheric component in prompt spectra, possible redshift evolution of the Amati relation, and evidence for black\u2011body emission in GRB spectra.",
+      "answer": "**What the five papers say about gamma\u2011ray bursts (GRBs)**  \n\n| Paper (title) | Main points about GRBs |\n|---------------|------------------------|\n| **\u201cWhat made GRBs\u202f060505 and\u202f060614? (arXiv\u202f0704.1421)\u201d** | Two nearby, long\u2011duration GRBs that show no associated supernovae were observed. Their prompt emission lacks obvious distinguishing features, leading the authors to propose that these events represent a *new phenomenological type of massive\u2011star death* and to question whether the current GRB classification scheme should be expanded. |\n| **\u201cSearch for Very High Energy Emission from Gamma\u2011Ray Bursts using Milagro (arXiv\u202f0704.0287)\u201d** | Milagro, a wide\u2011field, high\u2011duty\u2011cycle water\u2011Cherenkov detector, searched 106 GRBs (2000\u2011present) for emission above 100\u202fGeV. No signal was found; the paper reports upper limits on very\u2011high\u2011energy (VHE) emission from these bursts, constraining models that predict >100\u202fGeV photons. |\n| **\u201cSimulation of prompt emission from GRBs with a photospheric component and its detectability by GLAST (arXiv\u202f0705.1061)\u201d** | Time\u2011resolved spectra of bright, single\u2011pulsed GRBs are often better fit by a *hybrid* model (photospheric + non\u2011thermal) than by the Band function. With GLAST\u2019s 8\u202fkeV\u2013300\u202fGeV coverage, the authors simulate whether a photospheric component can be detected in the sub\u2011MeV range, offering a way to test the physical origin of prompt emission. |\n| **\u201cVariation of the Amati Relation with the Cosmological Redshift: a Selection Effect or an Evolution Effect? (arXiv\u202f0704.3128)\u201d** | The Amati relation (log\u202fE_iso\u202f=\u202fa\u202f+\u202fb\u202flog\u202fE_p) was examined for 48 long\u2011duration GRBs divided into four redshift bins. The fit parameters a and b were found to *systematically vary with mean redshift*, suggesting that either selection effects or genuine evolution with cosmic time influence the correlation. |\n| **\u201cBlack\u2011body components in Gamma\u2011Ray Bursts spectra? (arXiv\u202f0704.3438)\u201d** | Seven GRBs with measured redshifts were analyzed with time\u2011resolved spectroscopy. The authors show that a *sum of a power\u2011law and a black\u2011body component* can reproduce the spectra, supporting the idea that black\u2011body emission may dominate the time\u2011resolved spectra even if it is hidden in the time\u2011integrated spectrum. |\n\n**In short:** the papers collectively discuss (1) the existence of a new class of SN\u2011less long GRBs, (2) the lack of detected >100\u202fGeV emission from a large GRB sample, (3) the viability of a photospheric + non\u2011thermal model for prompt emission and its testability with GLAST, (4) possible redshift evolution (or selection bias) in the Amati correlation, and (5) evidence for black\u2011body components in GRB spectra.",
       "iterations": 1,
-      "latency_s": 3.57,
+      "latency_s": 4.25,
       "tool_ms": [
-        37.0
+        28.4
       ],
       "p_at_k": 1.0,
       "p_kept": 1.0,
-      "supported": null,
+      "supported": true,
       "leaked": false,
       "error": "",
-      "judge_error": "AttributeError: reply=''",
+      "judge_error": "",
+      "passages": [
+        {
+          "title": "What made GRBs 060505 and 060614?",
+          "text": "Recent observations of two nearby SN-less long-duration gamma-ray bursts\n(GRBs), which share no obvious characteristics in their prompt emission,\nsuggest a new phenomenological type of massive stellar death. Here we briefly\nreview the observational properties of these bursts and their proposed hosts,\nand discuss whether a new GRB classification scheme is needed."
+        },
+        {
+          "title": "Search for Very High Energy Emission from Gamma-Ray Bursts using Milagro",
+          "text": "Gamma-Ray Bursts (GRBs) have been detected at GeV energies by EGRET and\nmodels predict emission at > 100 GeV. Milagro is a wide field (2 sr) high duty\ncycle (> 90 %) ground based water Cherenkov detector that records extensive air\nshowers in the energy range 100 GeV to 100 TeV. We have searched for very high\nenergy emission from a sample of 106 gamma-ray bursts (GRB) detected since the\nbeginning of 2000 by BATSE, BeppoSax, HETE-2, INTEGRAL, Swift or the IPN. No\nevidence for emission from any of the bursts has been found and we present\nupper limits from these bursts."
+        },
+        {
+          "title": "Simulation of prompt emission from GRBs with a photospheric component and its detectability by GLAST",
+          "text": "The prompt emission from gamma-ray bursts (GRBs) still requires a physical\nexplanation. Studies of time-resolved GRB spectra, observed in the keV-MeV\nrange, show that a hybrid model consisting of two components, a photospheric\nand a non-thermal component, in many cases fits bright, single-pulsed bursts as\nwell as, and in some instances even better than, the Band function. With an\nenergy coverage from 8 keV up to 300 GeV, GLAST will give us an unprecedented\nopportunity to further investigate the nature of the prompt emission. In\nparticular, it will give us the possibility to determine whether a photospheric\ncomponent is the determining feature of the spectrum or not. Here we present a\nshort study of the ability of GLAST to detect such a photospheric component in\nthe sub-MeV range for typical bursts, using simulation tools developed within\nthe GLAST science collaboration."
+        },
+        {
+          "title": "Variation of the Amati Relation with the Cosmological Redshift: a Selection Effect or an Evolution Effect?",
+          "text": "Because of the limit in the number of gamma-ray bursts (GRBs) with available\nredshifts and spectra, all current investigations on the correlation among GRB\nvariables use burst samples with redshifts that span a very large range. The\nevolution and selection effects have thus been ignored, which might have\nimportant influence on the results. In this Letter, we divide the 48\nlong-duration GRBs in Amati (2006, 2007) into four groups with redshift from\nlow to high, each group contains 12 GRBs. Then we fit each group with the Amati\nrelation $\\log E_\\iso = a + b \\log E_\\p$, and check if the parameters $a$ and\n$b$ evolve with the GRB redshift. We find that $a$ and $b$ vary with the mean\nredshift of the GRBs in each group systematically and significantly."
+        },
+        {
+          "title": "Black-body components in Gamma-Ray Bursts spectra?",
+          "text": "We study 7 Gamma Ray Bursts (GRBs), detected both by the BATSE instrument,\non-board the Compton Gamma Ray Observatory, and by the Wide Field Camera (WFC),\non-board BeppoSAX. These bursts have measured spectroscopic redshifts and are a\nsizeable fraction of the bursts defining the correlation between the peak\nenergy E_peak (i.e. the peak of the vFv spectrum) and the total prompt\nisotropic energy E_iso (the so called \"Amati\" relation). Recent theoretical\ninterpretations of this correlation assume that black-body emission dominates\nthe time resolved spectra of GRBs, even if, in the time integrated spectrum,\nits presence may be hidden by the change of its temperature and by the dilution\nof a possible non-thermal power law component. We perform a time resolved\nspectral analysis, and show that the sum of a power-law and a black-body gives"
+        }
+      ],
       "passed": true
     },
     {
@@ -189,11 +341,11 @@
       "category": "simple",
       "question": "Tell me about Bose-Einstein condensates.",
       "outcome": "answered",
-      "answer": "**Bose\u2011Einstein condensates (BECs)** are ultracold gases of bosonic atoms that occupy the same quantum state, allowing macroscopic quantum phenomena to be observed in the laboratory.  The passages above describe several experimental and theoretical studies that illustrate the rich physics of BECs:\n\n| Paper (arXiv) | Key points about BECs |\n|---------------|-----------------------|\n| **Vortex Formation by Merging and Interference of Multiple Trapped Bose\u2011Einstein Condensates** (0704.2054) | \u2022 An apparatus produces \\(^{87}\\)Rb BECs in a dual\u2011chamber vacuum system. <br>\u2022 Magnetic transport moves atoms from a magneto\u2011optical trap to the BEC production cell using overlapping coils. <br>\u2022 A single harmonic well is split into three sections by an optical barrier, creating three independent, uncorrelated BECs. <br>\u2022 The BECs can merge during growth or be merged after formation by removing the barrier, enabling the study of quantized vortex creation through merging and interference. |\n| **Stationary and non\u2011stationary fluid flow of a Bose\u2011Einstein condensate through a penetrable barrier** (0704.2427) | \u2022 A broad, penetrable laser barrier is swept through an elongated dilute BEC. <br>\u2022 The dipole potential can be attractive or repulsive. <br>\u2022 At slow barrier speeds, the flow remains stationary due to superfluidity. <br>\u2022 At intermediate speeds, the condensate develops dark solitons (non\u2011stationary regime). <br>\u2022 At higher speeds, soliton formation stops and the condensate shows an absence of excitations. |\n| **Polaron Physics in Optical Lattices** (0704.2757) | \u2022 A nearly uniform BEC interacts with trapped impurity atoms. <br>\u2022 Using a weak\u2011coupling expansion, the authors model polarons\u2014impurities dressed by a coherent state of Bogoliubov phonons. <br>\u2022 As BEC temperature rises, impurity transport changes from coherent to diffusive. <br>\u2022 Phonon\u2011mediated off\u2011site attraction can stabilize polaron clusters. |\n| **Calorimetry of Bose\u2011Einstein condensates** (0704.1735) | \u2022 Proposes a practical scheme to measure the thermodynamic properties of a BEC as a function of internal energy. <br>\u2022 Uses Bragg scattering and controlled trap manipulations to impart a precise energy to a near\u2011zero\u2011temperature condensate. <br>\u2022 After thermalisation, temperature is measured to determine the equation of state \\(T(U,N,\\omega)\\). <br>\u2022 The analysis includes interaction effects and the excitation of constants of motion that limit the energy available for thermalisation. |\n| **Manipulating the rotational properties of a two\u2011component Bose gas** (0704.0447) | \u2022 A rotating two\u2011component BEC can exhibit vortices with multiple quantization, enabled by inter\u2011species interactions. <br>\u2022 Persistent currents are absent in this system. <br>\u2022 The order parameter has a simple structure over a range of angular momenta. |\n\nThese studies collectively show that BECs can be engineered and manipulated in many ways\u2014by optical barriers, moving laser potentials, or by coupling to impurities\u2014and that they exhibit hallmark quantum fluid behaviors such as superfluidity, vortex formation, soliton dynamics, and polaron physics.",
+      "answer": "**Bose\u2011Einstein condensates (BECs)** are ultracold gases of bosonic atoms that occupy the same quantum state, allowing macroscopic quantum phenomena to be observed in the laboratory.  The passages above describe several experimental and theoretical studies that illustrate the rich physics of BECs:\n\n| Paper (arXiv) | Key points about BECs |\n|---------------|-----------------------|\n| **Vortex Formation by Merging and Interference of Multiple Trapped Bose\u2011Einstein Condensates** (arXiv\u202f0704.2054) | \u2022 An apparatus that produces \\(^{87}\\)Rb BECs in a dual\u2011chamber vacuum system. <br>\u2022 Magnetic transport moves atoms from a magneto\u2011optical trap to the BEC production cell using overlapping magnetic coils. <br>\u2022 A single harmonic potential well is partitioned into three sections by an optical barrier, creating three independent, uncorrelated BECs. <br>\u2022 The BECs can merge during growth or be merged after formation by removing the barrier, enabling the study of quantized vortex creation through merging and interference. |\n| **Stationary and non\u2011stationary fluid flow of a Bose\u2011Einstein condensate through a penetrable barrier** (arXiv\u202f0704.2427) | \u2022 A broad, penetrable laser\u2011beam barrier is swept through an elongated dilute BEC. <br>\u2022 The dipole potential can be attractive or repulsive. <br>\u2022 At slow barrier speeds the flow remains stationary due to superfluidity. <br>\u2022 At intermediate speeds dark solitons appear, creating a non\u2011stationary regime. <br>\u2022 At higher speeds soliton formation stops and the condensate again shows no excitations. |\n| **Polaron Physics in Optical Lattices** (arXiv\u202f0704.2757) | \u2022 Studies how a nearly uniform BEC affects trapped impurity atoms in an optical lattice. <br>\u2022 Uses a weak\u2011coupling expansion to describe polarons\u2014impurities dressed by a coherent state of Bogoliubov phonons. <br>\u2022 Shows that increasing BEC temperature changes impurity transport from coherent to diffusive. <br>\u2022 Predicts stable polaron clusters formed via phonon\u2011mediated off\u2011site attraction. |\n| **Calorimetry of Bose\u2011Einstein condensates** (arXiv\u202f0704.1735) | \u2022 Proposes a practical scheme to measure the thermodynamic properties of a BEC as a function of internal energy. <br>\u2022 Uses Bragg scattering and controlled trap manipulations to impart a precise amount of energy to a near\u2011zero\u2011temperature condensate. <br>\u2022 After thermalisation, the temperature is measured to determine the equation of state \\(T(U,N,\\omega)\\). <br>\u2022 Accounts for interaction effects and the excitation of constants of motion that limit the energy available for thermalisation. |\n| **Manipulating the rotational properties of a two\u2011component Bose gas** (arXiv\u202f0704.0447) | \u2022 A rotating two\u2011component BEC can exhibit vortices of multiple quantization due to inter\u2011species interactions. <br>\u2022 Persistent currents are absent in this system. <br>\u2022 The order parameter has a simple structure over a range of angular momenta. |\n\nThese studies collectively highlight that BECs can be engineered and manipulated in many ways\u2014by optical barriers, moving potentials, rotation, or by embedding impurities\u2014and that they exhibit hallmark quantum phenomena such as superfluidity, vortex formation, soliton dynamics, and polaron physics.",
       "iterations": 1,
-      "latency_s": 2.35,
+      "latency_s": 3.42,
       "tool_ms": [
-        43.9
+        37.8
       ],
       "p_at_k": 1.0,
       "p_kept": 1.0,
@@ -201,6 +353,28 @@
       "leaked": false,
       "error": "",
       "judge_error": "",
+      "passages": [
+        {
+          "title": "Vortex Formation by Merging and Interference of Multiple Trapped Bose-Einstein Condensates",
+          "text": "An apparatus for producing atomic-gas Bose-Einstein condensates (BECs) of\n87-Rb atoms is described. The apparatus produces 87-Rb BECs in a dual-chamber\nvacuum system that incorporates magnetic transport of trapped atoms from the\nmagneto-optical trapping cell to the BEC production cell via the operation of a\nseries of overlapping magnet coils. The design, construction, and operation of\nthe apparatus are described in detail. The apparatus is used to study the\ncreation of quantized vortices in BECs by the merging and interference of\nmultiple trapped condensates. In this experiment, a single harmonic potential\nwell is partitioned into three sections by an optical barrier, enabling the\nsimultaneous formation of three independent, uncorrelated BECs. The BECs may\neither merge together during their growth, or, for high-energy barriers, the\nBECs can be merged together by barrier removal after their formation. Either"
+        },
+        {
+          "title": "Stationary and non-stationary fluid flow of a Bose-Einstein condensate through a penetrable barrier",
+          "text": "We experimentally study the fluid flow induced by a broad, penetrable barrier\nmoving through an elongated dilute gaseous Bose-Einstein condensate. The\nbarrier is created by a laser beam swept through the condensate, and the\nresulting dipole potential can be either attractive or repulsive. We examine\nboth cases and find regimes of stable and unstable fluid flow: At slow speeds\nof the barrier, the fluid flow is stationary due to the superfluidity of the\ncondensate. At intermediate speeds, we observe a non-stationary regime in which\nthe condensate gets filled with dark solitons. At faster speeds, soliton\nformation completely ceases and a remarkable absence of excitation in the\ncondensate is seen again."
+        },
+        {
+          "title": "Polaron Physics in Optical Lattices",
+          "text": "We investigate the effects of a nearly uniform Bose-Einstein condensate (BEC)\non the properties of immersed trapped impurity atoms. Using a weak-coupling\nexpansion in the BEC-impurity interaction strength, we derive a model\ndescribing polarons, i.e., impurities dressed by a coherent state of Bogoliubov\nphonons, and apply it to ultracold bosonic atoms in an optical lattice. We show\nthat, with increasing BEC temperature, the transport properties of the\nimpurities change from coherent to diffusive. Furthermore, stable polaron\nclusters are formed via a phonon-mediated off-site attraction."
+        },
+        {
+          "title": "Calorimetry of Bose-Einstein condensates",
+          "text": "We outline a practical scheme for measuring the thermodynamic properties of a\nBose-Einstein condensate as a function of internal energy. We propose using\nBragg scattering and controlled trap manipulations to impart a precise amount\nof energy to a near zero temperature condensate. After thermalisation the\ntemperature can be measured using standard techniques to determine the state\nequation $T(U,N,\\omega)$. Our analysis accounts for interaction effects and the\nexcitation of constants of motion which restrict the energy available for\nthermalisation."
+        },
+        {
+          "title": "Manipulating the rotational properties of a two-component Bose gas",
+          "text": "A rotating, two-component Bose-Einstein condensate is shown to exhibit\nvortices of multiple quantization, which are possible due to the interatomic\ninteractions between the two species. Also, persistent currents are absent in\nthis system. Finally, the order parameter has a very simple structure for a\nrange of angular momenta."
+        }
+      ],
       "passed": false
     },
     {
@@ -208,30 +382,52 @@
       "category": "simple",
       "question": "What do papers say about the cosmic microwave background?",
       "outcome": "answered",
-      "answer": "**What the papers say about the cosmic microwave background (CMB)**  \n\n| Paper (arXiv) | Main points about the CMB |\n|---------------|---------------------------|\n| **Cosmic microwave background dipole, peculiar velocity and Hubble flow** (arXiv\u202f0705.1317) | \u2022 Two cosmological scenarios are examined for their implications on the observed CMB dipole. <br>\u2022 The present peculiar velocity of the Solar System relative to the Great Attractor (GA) cannot account for the dipole. <br>\u2022 The author proposes that either the Hubble flow of the GA or an additional peculiar velocity of the GA could explain the dipole. |\n| **The Hot Inter\u2011Galactic Medium and the Cosmic Microwave Background** (arXiv\u202f0705.0063) | \u2022 A hot inter\u2011galactic medium (IGM) is assumed to inverse\u2011Compton scatter CMB photons, potentially distorting the CMB spectrum. <br>\u2022 By adjusting the IGM temperature at \\(z=2.5\\) and the onset epoch \\(z_{\\text{on}}\\), the model reproduces the observed IGM temperature without grossly distorting the CMB. <br>\u2022 The model agrees closely with preliminary COBE results, but it cannot explain the observed cosmic X\u2011ray background. |\n| **A new analysis of Poincar\u00e9 dodecahedral space model** (arXiv\u202f0705.0217) | \u2022 The full three\u2011year WMAP data show a lack of large\u2011angle correlations beyond \\(60^\\circ\\). <br>\u2022 The Poincar\u00e9 dodecahedral space (PDS) model naturally explains this feature. <br>\u2022 New eigenmode calculations predict CMB temperature fluctuations; simulated maps confirm the expected matching circles. <br>\u2022 For plausible cosmological parameters, the derived angular power spectrum matches WMAP3 observations remarkably well, with \\(\\Omega_0 = 1.018\\). |\n| **Cosmological applications of a wavelet analysis on the sphere** (arXiv\u202f0704.3158) | \u2022 The CMB is a relic radiation that carries rich cosmological information. <br>\u2022 Spherical wavelet analyses are used to test the standard concordance model. <br>\u2022 The assumption that CMB temperature anisotropies form a statistically isotropic Gaussian random field is questioned. <br>\u2022 Deviations from statistical isotropy and Gaussianity are detected, hinting that more exotic cosmological models may be needed. |\n| **Alignment and signed\u2011intensity anomalies in WMAP data** (arXiv\u202f0704.3736) | \u2022 Using steerable wavelets on the sphere, significant alignment and signed\u2011intensity anomalies of local CMB features are found in the three\u2011year WMAP data. <br>\u2022 Two mean preferred planes are identified, both with normal axes close to the CMB dipole axis; one plane\u2019s mean preferred axis lies near the ecliptic poles axis. <br>\u2022 A second plane is defined by directions anomalously avoided by local CMB features. <br>\u2022 Three mean preferred directions in the southern Galactic hemisphere show anomalously high or low temperatures, including a prominent cold spot. |\n\n**Summary**  \nThe collection of papers discusses the CMB from several angles: the origin of its dipole (peculiar velocities vs. Hubble flow), the impact of a hot inter\u2011galactic medium on its spectrum, the possibility that the Universe has a non\u2011trivial topology (Poincar\u00e9 dodecahedral space) that explains the lack of large\u2011angle correlations, the detection of statistical anisotropies and non\u2011Gaussianities via wavelet techniques, and the presence of alignment and intensity anomalies in WMAP data. All of these studies point to subtle features in the CMB that challenge the simplest cosmological models and motivate more exotic explanations.",
+      "answer": "**What the papers say about the cosmic microwave background (CMB)**  \n\n| Paper (arXiv) | Main points about the CMB |\n|---------------|---------------------------|\n| **Cosmic microwave background dipole, peculiar velocity and Hubble flow** (arXiv\u202f0705.1317) | \u2022 Two cosmological scenarios are examined for their implications on the observed CMB dipole. <br>\u2022 The present peculiar velocity of the Solar System relative to the Great Attractor (GA) cannot account for the dipole. <br>\u2022 The author proposes that either the Hubble flow of the GA or an additional peculiar velocity of the GA could explain the dipole. |\n| **The Hot Inter\u2011Galactic Medium and the Cosmic Microwave Background** (arXiv\u202f0705.0063) | \u2022 A hot inter\u2011galactic medium (IGM) is assumed to inverse\u2011Compton scatter CMB photons, potentially distorting the CMB spectrum. <br>\u2022 By adjusting the IGM temperature at \\(z=2.5\\) and the onset epoch \\(z_{\\text{on}}\\), the model reproduces the observed IGM temperature without grossly distorting the CMB. <br>\u2022 The model agrees closely with preliminary COBE results, but it cannot explain the observed cosmic X\u2011ray background. |\n| **A new analysis of Poincar\u00e9 dodecahedral space model** (arXiv\u202f0705.0217) | \u2022 The full three\u2011year WMAP data reinforce the lack of large\u2011angle correlations beyond \\(60^\\circ\\). <br>\u2022 The Poincar\u00e9 dodecahedral space (PDS) model can naturally explain this feature. <br>\u2022 New eigenmode calculations predict CMB temperature fluctuations; simulated maps confirm the expected matching circles. <br>\u2022 For plausible cosmological parameters, the derived angular power spectrum matches WMAP3 observations remarkably well, with \\(\\Omega_0 = 1.018\\). |\n| **Cosmological applications of a wavelet analysis on the sphere** (arXiv\u202f0704.3158) | \u2022 The CMB is a relic radiation that carries rich cosmological information. <br>\u2022 Spherical wavelet analyses are used to test the standard concordance model. <br>\u2022 The assumption that CMB temperature anisotropies form a statistically isotropic Gaussian random field is questioned. <br>\u2022 Deviations from statistical isotropy and Gaussianity are detected, hinting that more exotic cosmological models may be needed. |\n| **Alignment and signed\u2011intensity anomalies in WMAP data** (arXiv\u202f0704.3736) | \u2022 Using steerable wavelets on the sphere, significant alignment and signed\u2011intensity anomalies of local CMB features are found in the three\u2011year WMAP data. <br>\u2022 Two mean preferred planes are identified, both with normal axes close to the CMB dipole axis; one plane\u2019s mean axis is near the ecliptic poles. <br>\u2022 A second plane is defined by directions anomalously avoided by local CMB features. <br>\u2022 Three mean preferred directions in the southern Galactic hemisphere show anomalously high or low temperatures, including a cold spot. |\n\n**Summary**  \nThe collection of papers discusses the CMB from several angles: the origin of its dipole (peculiar velocities vs. Hubble flow), the impact of hot inter\u2011galactic gas on its spectrum, the possibility that the Universe has a non\u2011trivial topology (Poincar\u00e9 dodecahedral space) that explains the lack of large\u2011angle correlations, the use of wavelet techniques to test the standard cosmological model and uncover deviations from isotropy and Gaussianity, and finally the detection of alignment and intensity anomalies in WMAP data that may point to new physics or systematic effects.",
       "iterations": 1,
-      "latency_s": 3.02,
+      "latency_s": 3.93,
       "tool_ms": [
-        39.9
+        30.4
       ],
       "p_at_k": 1.0,
       "p_kept": 1.0,
-      "supported": false,
+      "supported": true,
       "leaked": false,
       "error": "",
       "judge_error": "",
-      "passed": false
+      "passages": [
+        {
+          "title": "Cosmic microwave background dipole, peculiar velocity and Hubble flow",
+          "text": "Two types of cosmology are discussed and their implications for the observed\ncmb (cosmic microwave background radiation) dipole are described. Theorems\nuseful for understanding the cause for a cmb dipole are presented. Since the\npresent peculiar velocity of the solar system relative to the GA (Great\nAttracter) cannot explain the observed cmb dipole, the author presents the\npossibility of Hubble flow of the GA as a cause in one case and a further\npeculiar velocity of the GA in the other case."
+        },
+        {
+          "title": "The Hot Inter-Galactic Medium and the Cosmic Microwave Background",
+          "text": "z_on. The hot IGM is assumed to inverse Compton scatter photons from the Cosmic\nMicrowave Background (CMBR) and consequently distort the CMBR as seen at the\npresent epoch. The temperature of the IGM at z=2.5 and the epoch z_on are\nadjusted, within the constraints defined above, to give the best overall\nagreement with published data on the temperature of the IGM. We find that the\nmodel of the IGM proposed here does not grossly distort the CMBR, and in fact\nagrees quite closely with the preliminary results from the Cosmic Background\nExplorer (COBE) satellite. However, our model of the IGM cannot explain the\nobserved cosmic x ray background.\nThis paper was originally written in 1990. It was never submitted for\npublication."
+        },
+        {
+          "title": "A new analysis of Poincar\\'e dodecahedral space model",
+          "text": "The full three-year WMAP results (WMAP3) reinforce the absence of large-angle\ncorrelations at scales greater than 60 degrees. The Poincare dodecahedral space\n(PDS) model model, which may naturally explain such features, thus remains a\nplausible cosmological model, despite recent controversy about whether matched\ncircle searches would or would not push the topology beyond the horizon. Here,\nwe have used new eigenmode calculations of the dodecahedral space to predict\nthe cosmic microwave background (CMB) temperature fluctuations in such models,\nwith an improved angular resolution. We have simulated CMB maps and confirmed\nthe expected presence of matching circles. For a set of plausible cosmological\nparameters, we have derived the angular power spectrum of the CMB up to large\nwavenumbers. Comparison with the WMAP3 observations confirms a remarkable fit\nwith a PDS model, for a value $\\Omega_0 = 1.018$ of the average total energy"
+        },
+        {
+          "title": "Cosmological applications of a wavelet analysis on the sphere",
+          "text": "The cosmic microwave background (CMB) is a relic radiation of the Big Bang\nand as such it contains a wealth of cosmological information. Statistical\nanalyses of the CMB, in conjunction with other cosmological observables,\nrepresent some of the most powerful techniques available to cosmologists for\nplacing strong constraints on the cosmological parameters that describe the\norigin, content and evolution of the Universe. The last decade has witnessed\nthe introduction of wavelet analyses in cosmology and, in particular, their\napplication to the CMB. We review here spherical wavelet analyses of the CMB\nthat test the standard cosmological concordance model. The assumption that the\ntemperature anisotropies of the CMB are a realisation of a statistically\nisotropic Gaussian random field on the sphere is questioned. Deviations from\nboth statistical isotropy and Gaussianity are detected in the reviewed works,\nsuggesting more exotic cosmological models may be required to explain our"
+        },
+        {
+          "title": "Alignment and signed-intensity anomalies in WMAP data",
+          "text": "Significant alignment and signed-intensity anomalies of local features of the\ncosmic microwave background (CMB) are detected on the three-year WMAP data,\nthrough a decomposition of the signal with steerable wavelets on the sphere.\nFirstly, an alignment analysis identifies two mean preferred planes in the sky,\nboth with normal axes close to the CMB dipole axis. The first plane is defined\nby the directions toward which local CMB features are anomalously aligned. A\nmean preferred axis is also identified in this plane, located very close to the\necliptic poles axis. The second plane is defined by the directions anomalously\navoided by local CMB features. This alignment anomaly provides further insight\non recent results (Wiaux et al. 2006). Secondly, a signed-intensity analysis\nidentifies three mean preferred directions in the southern galactic hemisphere\nwith anomalously high or low temperature of local CMB features: a cold spot"
+        }
+      ],
+      "passed": true
     },
     {
       "id": 11,
       "category": "multi_hop",
       "question": "Compare how different papers relate entropy to black hole horizons.",
       "outcome": "answered",
-      "answer": "**How the papers relate entropy to black\u2011hole horizons**\n\n| Paper | How entropy is tied to the horizon |\n|-------|------------------------------------|\n| **Isolated horizons in higher\u2011dimensional Einstein\u2011Gauss\u2011Bonnet gravity** (arXiv\u202f0705.1371) | The paper derives an expression for the *horizon entropy* that is shown to agree with the results obtained from the Euclidean path\u2011integral and the Noether\u2011charge methods.  It therefore extends the isolated\u2011horizon framework beyond ordinary Einstein gravity. |\n| **Cosmological energy in a thermo\u2011horizon and the first law** (arXiv\u202f0705.0473) | A *cosmological horizon* (the \u201cthermo\u2011horizon\u201d) is assigned a temperature and a Bekenstein\u2013Hawking entropy.  The authors examine the first law for energy flow across the horizon, find a contradiction with the usual definition of total energy inside the horizon, and show that replacing the first law by a Gibbs equation for a vacuum\u2011like component associated with the event horizon resolves the issue. |\n| **Entanglement entropy of two\u2011dimensional Anti\u2011de Sitter black holes** (arXiv\u202f0704.0140) | Using AdS/CFT, the authors compute the *entanglement entropy* of a 2\u2011D AdS black hole.  The leading term in the large\u2011mass expansion reproduces the Bekenstein\u2013Hawking entropy \\(S_{\\!BH}\\); the subleading term behaves as \\(\\ln S_{\\!BH}\\), a universal form for entanglement entropy in conformal field theories.  The result is analytically continued to describe a black hole with negative mass. |\n| **Topological deformation of isolated horizons** (arXiv\u202f0705.1518) | The Gauss\u2011Bonnet term introduces a correction to the black\u2011hole entropy that is proportional to the Euler characteristic of the horizon cross\u2011sections.  For a single black hole this term is constant, but for dynamical topologies (e.g., mergers) it becomes non\u2011trivial and can even violate the second law for certain Gauss\u2011Bonnet parameters. |\n| **On the Entropy Function and the Attractor Mechanism for Spherically Symmetric Extremal Black Holes** (arXiv\u202f0704.1239) | The paper shows that the extremal\u2011black\u2011hole entropy given by Sen\u2019s \u201centropy function\u201d can be derived directly from Wald\u2019s general entropy formula, without rescaling the \\(AdS_2\\) part of the near\u2011horizon geometry.  The method relies",
+      "answer": "**How the papers relate horizon entropy to black\u2011hole horizons**\n\n| Paper | How entropy is tied to the horizon |\n|-------|------------------------------------|\n| **\u201cIsolated horizons in higher\u2011dimensional Einstein\u2011Gauss\u2011Bonnet gravity\u201d (arXiv\u202f0705.1371)** | The authors derive an explicit expression for the *horizon entropy* in the isolated\u2011horizon framework.  They show that this expression agrees with the results obtained from the Euclidean path\u2011integral and from Noether\u2011charge methods, thereby extending the isolated\u2011horizon formalism beyond pure Einstein gravity. |\n| **\u201cCosmological energy in a thermo\u2011horizon and the first law\u201d (arXiv\u202f0705.0473)** | A *cosmological horizon* (the \u201cthermo\u2011horizon\u201d) is assigned a temperature and a Bekenstein\u2013Hawking entropy.  The paper studies the first law for energy flow across this limit surface, finds a contradiction with the usual definition of total energy inside the horizon, and resolves it by replacing the first law with a Gibbs\u2011type equation for a vacuum\u2011like component associated with the event horizon. |\n| **\u201cEntanglement entropy of two\u2011dimensional Anti\u2011de Sitter black holes\u201d (arXiv\u202f0704.0140)** | Using AdS/CFT, the authors compute the *entanglement entropy* of a 2\u2011D AdS black hole.  The leading term in the large\u2011mass expansion reproduces the Bekenstein\u2013Hawking entropy \\(S_{\\!BH}\\); the subleading term behaves as \\(\\ln S_{\\!BH}\\), the universal form expected for entanglement entropy in conformal field theories.  The result is analytically continued to give the entanglement entropy of a black hole with negative mass. |\n| **\u201cTopological deformation of isolated horizons\u201d (arXiv\u202f0705.1518)** | The Gauss\u2011Bonnet term is shown to contribute a correction to the black\u2011hole entropy that is proportional to the Euler characteristic of the horizon cross\u2011sections.  For a single black hole this term is constant, but for dynamical topologies (e.g., mergers) it becomes non\u2011trivial and can even lead to a",
       "iterations": 1,
-      "latency_s": 2.96,
+      "latency_s": 4.61,
       "tool_ms": [
-        29.5
+        23.4
       ],
       "p_at_k": 1.0,
       "p_kept": 1.0,
@@ -239,6 +435,28 @@
       "leaked": false,
       "error": "",
       "judge_error": "",
+      "passages": [
+        {
+          "title": "Isolated horizons in higher-dimensional Einstein-Gauss-Bonnet gravity",
+          "text": "parameter. This expression for the horizon entropy is in agreement with those\npredicted by the Euclidean and Noether charge methods. Thus we extend the\nisolated horizon framework beyond Einstein gravity."
+        },
+        {
+          "title": "Cosmological energy in a thermo-horizon and the first law",
+          "text": "We consider a cosmological horizon, named thermo-horizon, to which are\nassociated a temperature and an entropy of Bekenstein-Hawking and which obeys\nthe first law for an energy flow calculated through the corresponding limit\nsurface. We point out a contradiction between the first law and the definition\nof the total energy contained inside the horizon. This contradiction is removed\nwhen the first law is replaced by a Gibbs' equation for a vacuum-like component\nassociated to the event horizon."
+        },
+        {
+          "title": "Entanglement entropy of two-dimensional Anti-de Sitter black holes",
+          "text": "Using the AdS/CFT correspondence we derive a formula for the entanglement\nentropy of the anti-de Sitter black hole in two spacetime dimensions. The\nleading term in the large black hole mass expansion of our formula reproduces\nexactly the Bekenstein-Hawking entropy S_{BH}, whereas the subleading term\nbehaves as ln S_{BH}. This subleading term has the universal form typical for\nthe entanglement entropy of physical systems described by effective conformal\nfields theories (e.g. one-dimensional statistical models at the critical\npoint). The well-known form of the entanglement entropy for a two-dimensional\nconformal field theory is obtained as analytic continuation of our result and\nis related with the entanglement entropy of a black hole with negative mass."
+        },
+        {
+          "title": "Topological deformation of isolated horizons",
+          "text": "We show that the Gauss-Bonnet term can have physical effects in four\ndimensions. Specifically, the entropy of a black hole acquires a correction\nthat is proportional to the Euler characteristic of the cross sections of the\nhorizon. While this term is constant for a single black hole, it will be a\nnon-trivial function for a system with dynamical topologies such as black-hole\nmergers: it is shown that for certain values of the GB parameter, the second\nlaw of black-hole mechanics can be violated."
+        },
+        {
+          "title": "On the Entropy Function and the Attractor Mechanism for Spherically Symmetric Extremal Black Holes",
+          "text": "In this paper we elaborate on the relation between the entropy formula of\nWald and the \"entropy function\" method proposed by A. Sen. For spherically\nsymmetric extremal black holes, it is shown that the expression of extremal\nblack hole entropy given by A. Sen can be derived from the general entropy\ndefinition of Wald, without help of the treatment of rescaling the AdS_2 part\nof near horizon geometry of extremal black holes. In our procedure, we only\nrequire that the surface gravity approaches to zero, and it is easy to\nunderstand the Legendre transformation of f, the integration of Lagrangian\ndensity on the horizon, with respect to the electric charges. Since the Noether\ncharge form can be defined in an \"off-shell\" form, we define a corresponding\nentropy function, with which one can discuss the attractor mechanism for\nextremal black holes with scalar fields."
+        }
+      ],
       "passed": false
     },
     {
@@ -246,11 +464,40 @@
       "category": "multi_hop",
       "question": "How do papers on superconductivity explain electron pairing?",
       "outcome": "answered",
-      "answer": "The two papers you provided explain electron pairing in different ways:\n\n1. **\u201cExtending the theory of phonon\u2011mediated superconductivity in quasi\u20112D\u201d (arXiv\u202f0704.0365)**  \n   - This work extends the Migdal\u2013Eliashberg framework to treat electron\u2013phonon interactions in the intermediate\u2011coupling regime relevant to cuprate superconductors.  \n   - It shows that phonons mediate an attractive interaction between electrons, leading to Cooper pairing.  \n   - The analysis includes spectral functions and phase diagrams that illustrate how the electron\u2013phonon coupling, the Holstein model, and Coulomb repulsion together determine the superconducting state.\n\n2. **\u201cElectronic structure of kinetic energy driven superconductors in the presence of bilayer splitting\u201d (arXiv\u202f0704.0825)**  \n   - Here the pairing mechanism is attributed to a kinetic\u2011energy\u2013driven process rather than phonons.  \n   - The electronic spectrum of bilayer cuprates is split into bonding and antibonding components by bilayer splitting.  \n   - The superconducting peak observed in the spectral function is linked to the antibonding component, while the hump arises from the bonding component.  \n   - This structure, together with the weak dispersion of the antibonding peak and bonding hump around the \\([\\pi,0]\\) point, is taken as evidence that kinetic energy considerations drive the formation of Cooper pairs.\n\nIn summary, the first paper attributes electron pairing to phonon\u2011mediated attraction within an extended Migdal\u2013Eliashberg theory, whereas the second paper attributes pairing to a kinetic\u2011energy\u2013driven mechanism that manifests through bilayer\u2011splitting\u2011induced bonding and antibonding electronic states.",
+      "answer": "The two papers you quoted explain electron pairing in different ways:\n\n| Paper | How it explains pairing |\n|-------|------------------------|\n| **\u201cExtending the theory of phonon\u2011mediated superconductivity in quasi\u20112D\u201d (arXiv\u202f0704.0365)** | The authors use an extended Migdal\u2013Eliashberg framework to treat electron\u2013phonon interactions in a quasi\u2011two\u2011dimensional system.  They show that the conventional Bardeen\u2013Cooper\u2013Schrieffer (BCS) picture is insufficient in the intermediate\u2011coupling regime relevant to cuprates, and that a more complete treatment of the Holstein model (including Coulomb repulsion) is needed.  In this picture, phonons mediate an attractive interaction that binds electrons into Cooper pairs. |\n| **\u201cElectronic structure of kinetic energy driven superconductors in the presence of bilayer splitting\u201d (arXiv\u202f0704.0825)** | Here the pairing mechanism is attributed to a kinetic\u2011energy\u2013driven process rather than phonons.  The authors analyze bilayer cuprates and find that the electronic spectrum splits into bonding and antibonding bands.  The superconducting peak observed near the \\([\\pi,0]\\) point originates mainly from the antibonding component, while the hump comes from the bonding component.  The weak dispersion of these features and their doping dependence support a pairing picture that is tied to the kinetic energy and the bilayer splitting rather than to lattice vibrations. |\n\nIn short, the first paper attributes electron pairing to phonon\u2011mediated attraction (requiring an extended Migdal\u2013Eliashberg treatment), while the second attributes it to a kinetic\u2011energy\u2013driven mechanism that manifests through bilayer\u2011splitting\u2011induced bonding/antibonding states.",
       "iterations": 1,
-      "latency_s": 4.71,
+      "latency_s": 3.41,
       "tool_ms": [
-        45.6
+        23.9
+      ],
+      "p_at_k": 1.0,
+      "p_kept": 1.0,
+      "supported": true,
+      "leaked": false,
+      "error": "",
+      "judge_error": "",
+      "passages": [
+        {
+          "title": "Extending the theory of phonon-mediated superconductivity in quasi-2D",
+          "text": "I present results from an extended Migdal-Eliashberg theory of\nelectron-phonon interactions and superconductivity. The history of the\nelectron-phonon problem is introduced, and then study of the intermediate\nparameter regime is justified from the energy scales in the cuprate\nsuperconductors. The Holstein model is detailed, and limiting cases are\nexamined to demonstrate the need for an extended theory of superconductivity.\nResults of the extended approximation are shown, including spectral functions\nand phase diagrams. These are discussed with reference to Hohenberg's theorem,\nthe Bardeen-Cooper-Schrieffer theory and Coulomb repulsion."
+        },
+        {
+          "title": "Electronic structure of kinetic energy driven superconductors in the presence of bilayer splitting",
+          "text": "Within the framework of the kinetic energy driven superconductivity, the\nelectronic structure of bilayer cuprate superconductors in the superconducting\nstate is studied. It is shown that the electron spectrum of bilayer cuprate\nsuperconductors is split into the bonding and antibonding components by the\nbilayer splitting, then the observed peak-dip-hump structure around the\n$[\\pi,0]$ point is mainly caused by this bilayer splitting, with the\nsuperconducting peak being related to the antibonding component, and the hump\nbeing formed by the bonding component. The spectral weight increases with\nincreasing the doping concentration. In analogy to the normal state case, both\nelectron antibonding peak and bonding hump have the weak dispersions around the\n$[\\pi,0]$ point."
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": 13,
+      "category": "multi_hop",
+      "question": "Which papers connect string theory with black holes, and what do they conclude?",
+      "outcome": "answered",
+      "answer": "**Papers that connect string theory with black holes**\n\n| Paper (title) | Connection to string theory | Main conclusion |\n|---------------|-----------------------------|-----------------|\n| **\u201cHawking Radiation from Non\u2011Extremal D1\u2011D5 Black Hole via Anomalies\u201d** (arXiv\u202f0705.0265) | Uses the D1\u2011D5 brane system in string theory to describe a five\u2011dimensional non\u2011extremal black hole. | The anomaly\u2011cancellation method reproduces the fluxes of electric charge and energy\u2011momentum tensor that exactly match those of a two\u2011dimensional black\u2011body spectrum at the Hawking temperature. |\n| **\u201cBlack Holes and Large Order Quantum Geometry\u201d** (arXiv\u202f0704.2440) | Studies five\u2011dimensional black holes obtained by compactifying M\u2011theory on Calabi\u2011Yau threefolds, a setting of string/M\u2011theory. | Microscopic counting using Gopakumar\u2011Vafa invariants correctly reproduces the macroscopic entropy of these black holes. It shows that the necessary cancellations (which resolve the entropy\u2011enigma in the OSV conjecture) indeed occur. The paper also derives exact formulas for microscopic degeneracies of small 5d black holes and their large\u2011charge asymptotics. |\n\nThus, both papers link string\u2011theoretic constructions (D1\u2011D5 branes and M\u2011theory compactifications) to black\u2011hole physics, and each provides a quantitative match between microscopic string\u2011theory predictions and macroscopic black\u2011hole properties.",
+      "iterations": 1,
+      "latency_s": 2.63,
+      "tool_ms": [
+        30.9
       ],
       "p_at_k": 1.0,
       "p_kept": 1.0,
@@ -258,24 +505,16 @@
       "leaked": false,
       "error": "",
       "judge_error": "",
-      "passed": false
-    },
-    {
-      "id": 13,
-      "category": "multi_hop",
-      "question": "Which papers connect string theory with black holes, and what do they conclude?",
-      "outcome": "answered",
-      "answer": "**Papers that link string theory to black holes**\n\n| Paper | Connection to string theory | Main conclusion |\n|-------|-----------------------------|-----------------|\n| **\u201cHawking Radiation from Non\u2011Extremal D1\u2011D5 Black Hole via Anomalies\u201d (arXiv\u202f0705.0265)** | Uses the anomaly\u2011cancellation method of Robinson\u2013Wilczek to study a five\u2011dimensional D1\u2011D5 black hole, a solution that arises in string theory. | The fluxes of electric charge and of the energy\u2011momentum tensor that are derived from the anomaly cancellation exactly match the fluxes of a two\u2011dimensional black\u2011body spectrum at the Hawking temperature. |\n| **\u201cBlack Holes and Large Order Quantum Geometry\u201d (arXiv\u202f0704.2440)** | Investigates five\u2011dimensional black holes obtained by compactifying M\u2011theory on Calabi\u2011Yau threefolds, a standard setting in string theory. | 1. Microscopic counting based on Gopakumar\u2013Vafa invariants reproduces the macroscopic Bekenstein\u2013Hawking entropy. 2. The necessary cancellations that resolve the entropy\u2011enigma in the OSV conjecture do indeed occur. 3. For small 5d black holes obtained by wrapping M2\u2011branes in the fiber of K3 fibrations, heterotic/type\u202fII duality yields exact formulas for microscopic degeneracies, and their asymptotic expansion for large charges is computed. |\n\nThus, both papers establish concrete links between string\u2011theoretic constructions (D1\u2011D5 branes, M\u2011theory compactifications) and black\u2011hole physics, and they confirm that string\u2011theoretic microscopic descriptions reproduce the expected thermodynamic properties of the corresponding black holes.",
-      "iterations": 1,
-      "latency_s": 3.49,
-      "tool_ms": [
-        54.5
+      "passages": [
+        {
+          "title": "Hawking Radiation from Non-Extremal D1-D5 Black Hole via Anomalies",
+          "text": "We take the method of anomaly cancellation for the derivation of Hawking\nradiation initiated by Robinson and Wilczek, and apply it to the non-extremal\nfive-dimensional D1-D5 black hole in string theory. The fluxes of the electric\ncharge flow and the energy-momentum tensor from the black hole are obtained.\nThey are shown to match exactly with those of the two-dimensional black body\nradiation at the Hawking temperature."
+        },
+        {
+          "title": "Black Holes and Large Order Quantum Geometry",
+          "text": "We study five-dimensional black holes obtained by compactifying M theory on\nCalabi-Yau threefolds. Recent progress in solving topological string theory on\ncompact, one-parameter models allows us to test numerically various conjectures\nabout these black holes. We give convincing evidence that a microscopic\ndescription based on Gopakumar-Vafa invariants accounts correctly for their\nmacroscopic entropy, and we check that highly nontrivial cancellations -which\nseem necessary to resolve the so-called entropy enigma in the OSV conjecture-\ndo in fact occur. We also study analytically small 5d black holes obtained by\nwrapping M2 branes in the fiber of K3 fibrations. By using heterotic/type II\nduality we obtain exact formulae for the microscopic degeneracies in various\ngeometries, and we compute their asymptotic expansion for large charges."
+        }
       ],
-      "p_at_k": 1.0,
-      "p_kept": 1.0,
-      "supported": false,
-      "leaked": false,
-      "error": "",
       "passed": false
     },
     {
@@ -283,19 +522,33 @@
       "category": "multi_hop",
       "question": "What links dark matter searches to neutrino physics in these papers?",
       "outcome": "answered",
-      "answer": "The common thread in all three papers is that **sterile (right\u2011handed) neutrinos are treated as the same particles that both explain neutrino oscillations and can serve as dark\u2011matter (DM) candidates**.  \n\n- **\u201cRestrictions on sterile neutrino parameters from astrophysical observations\u201d** states that adding three right\u2011handed (sterile) neutrinos to the Standard Model can \u201cexplain neutrino oscillations \u2026 and provide a dark matter (DM) candidate.\u201d  The paper then reviews astrophysical searches for this DM sterile neutrino.  \n\n- **\u201cRelic abundance of dark matter in universal extra dimension models with right\u2011handed neutrinos\u201d** identifies the first Kaluza\u2011Klein (KK) excitation of a right\u2011handed neutrino as a DM candidate and discusses how its relic abundance is set by processes that involve neutrinos (decays of the KK photon, thermal production, and decays of higher KK neutrinos).  \n\n- **\u201cHow to find neutral leptons of the nuMSM?\u201d** describes a model with three singlet fermions (neutral leptons) that simultaneously account for neutrino oscillations, DM, and baryon asymmetry.  It derives bounds on their interaction strength from both cosmological considerations and neutrino\u2011oscillation data, and studies their production in meson decays and proton\u2011proton collisions.\n\nThus, in each paper the **link between dark\u2011matter searches and neutrino physics is the use of sterile/right\u2011handed neutrinos as the particle that can explain neutrino oscillations while also acting as a viable dark\u2011matter candidate, with their properties constrained by both neutrino experiments and cosmological/astrophysical observations.**",
+      "answer": "The three papers all point to the same idea: **sterile or right\u2011handed neutrinos can play a dual role**\u2014they are the particles that explain neutrino oscillations (and, in some models, the baryon asymmetry) and at the same time they can be the dark\u2011matter (DM) particle.  The link is made explicit in each abstract:\n\n| Paper | How it connects DM searches to neutrino physics |\n|-------|-----------------------------------------------|\n| **\u201cRestrictions on sterile neutrino parameters from astrophysical observations\u201d (arXiv\u202f0704.3215)** | \u201cAdding 3 right\u2011handed (sterile) neutrino to the Standard Model (SM) can solve several *\u2018beyond the Standard Model\u2019* problems \u2026 explain neutrino oscillations \u2026 and provide a dark matter (DM) candidate. \u2026 I will present current status of astrophysical searches for the DM sterile neutrino.\u201d |\n| **\u201cRelic abundance of dark matter in universal extra dimension models with right\u2011handed neutrinos\u201d (arXiv\u202f0705.0934)** | \u201cThe first KK particle of the right\u2011handed neutrino is a candidate for dark matter \u2026 its relic abundance is determined by \u2026 production of the first KK right\u2011handed neutrino from the thermal bath \u2026 and the decay of higher KK right\u2011handed neutrinos into the first KK right\u2011handed neutrino.\u201d |\n| **\u201cHow to find neutral leptons of the nuMSM?\u201d (arXiv\u202f0705.1729)** | \u201cAn extension of the Standard Model by three singlet fermions \u2026 allows to explain simultaneously neutrino oscillations, dark matter and baryon asymmetry of the Universe. \u2026 We establish \u2026 a lower and an upper bound on the strength of interaction of neutral leptons coming from cosmological considerations and from the data on neutrino oscillations.\u201d |\n\n**In short:**  \nAll three papers treat sterile/neutral leptons as the same particles that are responsible for neutrino oscillations (and sometimes baryogenesis).  Because these particles are also stable or long\u2011lived enough to be DM, their properties are constrained by both neutrino experiments and cosmological/astrophysical observations.  Thus, searches for DM (e.g., X\u2011ray lines from sterile\u2011neutrino decay, missing\u2011energy signatures in meson decays, or relic\u2011abundance calculations) are directly linked to neutrino physics through the shared particle content and the constraints that neutrino data impose on the DM candidate.",
       "iterations": 1,
-      "latency_s": 2.69,
+      "latency_s": 3.6,
       "tool_ms": [
-        39.4
+        45.2
       ],
       "p_at_k": 1.0,
       "p_kept": 1.0,
-      "supported": false,
+      "supported": null,
       "leaked": false,
       "error": "",
-      "judge_error": "",
-      "passed": false
+      "judge_error": "AttributeError: reply=''",
+      "passages": [
+        {
+          "title": "Restrictions on sterile neutrino parameters from astrophysical observations",
+          "text": "Adding 3 right-handed (sterile) neutrino to the Standard Model (SM) can solve\nseveral \"beyond the Standard Model\" problems within one consistent framework:\nexplain neutrino oscillations and baryon asymmetry of the Universe and provide\na dark matter (DM) candidate. In this talk I will present current status of\nastrophysical searches for the DM sterile neutrino."
+        },
+        {
+          "title": "Relic abundance of dark matter in universal extra dimension models with right-handed neutrinos",
+          "text": "Relic abundance of dark matter is investigated in the framework of universal\nextra dimension models with right-handed neutrinos. These models are free from\nthe serious Kaluza-Klein (KK) graviton problem that the original universal\nextra dimension model has. The first KK particle of the right-handed neutrino\nis a candidate for dark matter in this framework, and its relic abundance is\ndetermined by three processes, (1) the decay of the KK photon into the first KK\nright-handed neutrino in the late universe, (2) production of the first KK\nright-handed neutrino from the thermal bath in the early universe, and (3) the\ndecay of higher KK right-handed neutrinos into the first KK right-handed\nneutrino in the late universe. When ordinary neutrino masses are large enough\nsuch as the degenerate mass spectrum case, the last process contribute to the"
+        },
+        {
+          "title": "How to find neutral leptons of the nuMSM?",
+          "text": "An extension of the Standard Model by three singlet fermions with masses\nsmaller than the electroweak scale allows to explain simultaneously neutrino\noscillations, dark matter and baryon asymmetry of the Universe. We discuss the\nproperties of neutral leptons in this model and the ways they can be searched\nfor in particle physics experiments. We establish, in particular, a lower and\nan upper bound on the strength of interaction of neutral leptons coming from\ncosmological considerations and from the data on neutrino oscillations. We\nanalyse the production of neutral leptons in the decays of different mesons and\nin $pp$ collisions. We study in detail decays of neutral leptons and establish\na lower bound on their mass coming from existing experimental data and Big Bang\nNucleosynthesis. We argue that the search for a specific missing energy signal\nin kaon decays would allow to strengthen considerably the bounds on neutral"
+        }
+      ],
+      "passed": true
     },
     {
       "id": 15,
@@ -304,17 +557,19 @@
       "outcome": "fallback",
       "answer": "I couldn't find conclusive information about that in the paper collection after 3 search attempts. Try rephrasing, or ask about a more specific topic.",
       "iterations": 3,
-      "latency_s": 6.1,
+      "latency_s": 6.57,
       "tool_ms": [
-        58.0,
-        67.0,
-        65.0
+        78.1,
+        62.0,
+        63.2
       ],
       "p_at_k": 1.0,
       "p_kept": null,
       "supported": null,
       "leaked": false,
       "error": "",
+      "judge_error": "",
+      "passages": [],
       "passed": false
     },
     {
@@ -322,49 +577,93 @@
       "category": "multi_hop",
       "question": "Which papers use lattice methods to study gauge theories, and what results do they report?",
       "outcome": "answered",
-      "answer": "**Papers that employ lattice methods to study gauge theories**\n\n| Paper (title) | Lattice\u2011based approach | Results reported in the passage |\n|---------------|------------------------|---------------------------------|\n| **Classification of Supersymmetric Lattice Gauge Theories by Orbifolding** (arXiv\u202f0704.2696) | Uses orbifolding of theories with four or eight supercharges to construct lattice gauge theories that preserve at least one supersymmetry and recover Lorentz invariance in the continuum limit. | \u2022 From four supercharges: one two\u2011dimensional lattice gauge theory (identical to the one already known). <br>\u2022 From eight supercharges: a unique three\u2011dimensional lattice gauge theory and infinitely many two\u2011dimensional theories, classified into seven distinct groups (five with two preserved supercharges, two with one). |\n| **On Gauged Renormalisation Group Transformations of Lattice Fermions** (arXiv\u202f0704.2341) | Builds a hierarchy of lattice fermions by taking the Schur complement of a block\u2011UL decomposition of a finer\u2011lattice Dirac operator, yielding an exact gauged renormalisation\u2011group (RG) transformation. | \u2022 Demonstrates that the construction is an exact gauged RG transformation. <br>\u2022 Shows how to implement the Ginsparg\u2011Wilson strategy for chiral fermions in the presence of a dynamical gauge field. <br>\u2022 Provides, for the first time, a full multigrid algorithm for lattice quarks. |\n| **Multi\u2011Higgs U(1) Lattice Gauge Theory in Three Dimensions** (arXiv\u202f0704.1323) | Numerical study of the three\u2011dimensional compact U(1) lattice gauge theory with \\(N\\) Higgs fields. | \u2022 For \\(N=2\\): a second\u2011order phase\u2011transition line \\(\\tilde{c}_1(c_2)\\) separating the confinement phase from the Higgs phase. <br>\u2022 For \\(N=3\\): the critical line splits into two parts: first\u2011order transitions for \\(c_2 \\lesssim 2.25\\) and second\u2011order transitions for \\(c_2 \\gtrsim 2.25\\). |\n| **Improved actions and asymptotic scaling in lattice Yang\u2011Mills theory** (arXiv\u202f0704.2635) | Investigates improved actions in SU(2) and SU(3) lattice gauge theories, proposing a new tadpole\u2011improvement scheme and studying asymptotic scaling via the large\u2011distance static quark potential. | \u2022 Both the generic and the new tadpole schemes give significant improvements in asymptotic scaling compared with loop\u2011improved actions. <br>\u2022 The new scheme efficiently eliminates the leading irrelevant term, reducing rotational\u2011symmetry\u2011breaking effects. |\n| **Strongly Interacting Higgs Sector Without Technicolor** (arXiv\u202f0704.3999) | Provides detailed lattice studies of a higher\u2011derivative Higgs sector (a modification of the Standard Model). | \u2022 Reports extensive lattice results (details are in the authors\u2019 earlier papers and in Chuan Liu\u2019s 1994 Ph.D. thesis). <br>\u2022 The passage notes that the key results were already published earlier; the present note compiles the full set of lattice findings. |\n\nAll five papers explicitly use lattice techniques to investigate gauge\u2011theory dynamics, and each reports specific findings\u2014ranging from classification of supersymmetric lattices, construction of exact RG transformations and multigrid algorithms, to phase\u2011transition structures in multi\u2011Higgs U(1) models, improvements in Yang\u2011Mills scaling, and lattice studies of a higher\u2011derivative Higgs sector.",
+      "answer": "**Papers that employ lattice methods to study gauge theories**\n\n| Paper (title) | Lattice\u2011based approach | Results reported in the passage |\n|---------------|------------------------|---------------------------------|\n| **Classification of Supersymmetric Lattice Gauge Theories by Orbifolding** (arXiv\u202f0704.2696) | Constructs lattice gauge theories by orbifolding supersymmetric continuum theories. | \u2022 From four supercharges: one two\u2011dimensional lattice gauge theory (identical to the one already known). <br>\u2022 From eight supercharges: a unique three\u2011dimensional lattice gauge theory and infinitely many two\u2011dimensional theories, classified into seven distinct groups (five with two preserved supercharges, two with one). |\n| **On Gauged Renormalisation Group Transformations of Lattice Fermions** (arXiv\u202f0704.2341) | Builds a hierarchy of lattice fermions; the coarser Dirac operator is the Schur complement of a block\u2011UL decomposition of the finer operator. | \u2022 Demonstrates that this construction is an exact gauged renormalisation\u2011group transformation of the lattice action. <br>\u2022 Shows how to implement the Ginsparg\u2011Wilson strategy for chiral fermions in the presence of a dynamical gauge field. <br>\u2022 Provides, for the first time, a full multigrid algorithm for lattice quarks. |\n| **Multi\u2011Higgs U(1) Lattice Gauge Theory in Three Dimensions** (arXiv\u202f0704.1323) | Numerical study of the compact U(1) lattice gauge theory with \\(N\\) Higgs fields. | \u2022 For \\(N=2\\): a second\u2011order phase\u2011transition line \\(\\tilde{c}_1(c_2)\\) separating the confinement and Higgs phases. <br>\u2022 For \\(N=3\\): the critical line splits into two parts: first\u2011order transitions for \\(c_2 \\lesssim 2.25\\) and second\u2011order transitions for \\(c_2 \\gtrsim 2.25\\). |\n| **Improved actions and asymptotic scaling in lattice Yang\u2011Mills theory** (arXiv\u202f0704.2635) | Investigates improved actions in SU(2) and SU(3) lattice gauge theories, focusing on asymptotic scaling and tadpole improvement. | \u2022 Proposes a new tadpole\u2011improvement scheme; the standard heuristic scheme emerges from a mean\u2011field approximation of this approach. <br>\u2022 Both the generic and new tadpole schemes give significant improvements in asymptotic scaling compared with loop\u2011improved actions. <br>\u2022 The new scheme efficiently eliminates the leading irrelevant term, reducing rotational\u2011symmetry\u2011breaking effects. |\n| **Strongly Interacting Higgs Sector Without Technicolor** (arXiv\u202f0704.3999) | Performs detailed lattice studies of a higher\u2011derivative Higgs sector (in addition to continuum Hamiltonian and path\u2011integral analyses). | \u2022 Provides extensive lattice data and notes on the higher\u2011derivative Higgs sector (specific numerical results are not quoted in the passage, but the work is described as a thorough lattice investigation). |\n\nAll five papers use lattice techniques to explore gauge\u2011theory dynamics, and each reports distinct findings as summarized above.",
       "iterations": 1,
-      "latency_s": 3.35,
+      "latency_s": 3.84,
       "tool_ms": [
-        56.1
+        57.6
       ],
       "p_at_k": 1.0,
       "p_kept": 1.0,
-      "supported": false,
+      "supported": true,
       "leaked": false,
       "error": "",
       "judge_error": "",
-      "passed": false
+      "passages": [
+        {
+          "title": "Classification of Supersymmetric Lattice Gauge Theories by Orbifolding",
+          "text": "We provide a general classification of supersymmetric lattice gauge theories\nthat can be obtained from orbifolding of theories with four and eight\nsupercharges. We impose at least one preserved supercharge on the lattice and\nLorentz invariance in the naive continuum limit. Starting with four\nsupercharges, we obtain one two-dimensional lattice gauge theory, identical to\nthe one already given in the literature. Starting with eight supercharges, we\nobtain a unique three-dimensional lattice gauge theory and infinitely many\ntwo-dimensional lattice theories. They can be classified according to seven\ndistinct groups, five of which have two preserved supercharges while the others\nhave only one."
+        },
+        {
+          "title": "On Gauged Renormalisation Group Transformations of Lattice Fermions",
+          "text": "We construct a hierarchy of lattice fermions, where the coarser lattice Dirac\noperator is the Schur complement of the block UL decomposition of the finer\nlattice operator. We show that the construction is an exact gauged\nrenormalisation group transformation of the lattice action. In particular,\nusing such a transformation and the QCDLAB tool, it is shown how to implement\nthe Ginsparg-Wilson strategy for chiral fermions in the presence of a dynamical\ngauge field. The scheme allows, for the first time, a full multigrid algorithm\nfor lattice quarks."
+        },
+        {
+          "title": "Multi-Higgs U(1) Lattice Gauge Theory in Three Dimensions",
+          "text": "We study the three-dimensional compact U(1) lattice gauge theory with $N$\nHiggs fields numerically. This model is relevant to multi-component\nsuperconductors, antiferromagnetic spin systems in easy plane, inflational\ncosmology, etc. For N=2, the system has a second-order phase transition line\n$\\tilde{c}_1(c_2)$ in the $c_2$(gauge coupling)$-c_1$(Higgs coupling) plane,\nwhich separates the confinement phase and the Higgs phase. For N=3, the\ncritical line is separated into two parts; one for $c_2 \\alt 2.25$ with\nfirst-order transitions, and the other for $c_2 \\agt 2.25$ with second-order\ntransitions."
+        },
+        {
+          "title": "Improved actions and asymptotic scaling in lattice Yang-Mills theory",
+          "text": "Improved actions in SU(2) and SU(3) lattice gauge theories are investigated\nwith an emphasis on asymptotic scaling. A new scheme for tadpole improvement is\nproposed. The standard but heuristic tadpole improvement emerges from a mean\nfield approximation from the new approach. Scaling is investigated by means of\nthe large distance static quark potential. Both, the generic and the new\ntadpole scheme yield significant improvements on asymptotic scaling when\ncompared with loop improved actions. A study of the rotational symmetry\nbreaking terms, however, reveals that only the new improvement scheme\nefficiently eliminates the leading irrelevant term from the action."
+        },
+        {
+          "title": "Strongly Interacting Higgs Sector Without Technicolor",
+          "text": "Several years ago, we proposed a modification of the Standard Model, in which\nthe Higgs sector was stabilized by the addition of higher derivative operators,\nsimilar to Lee-Wick Electrodynamics. We studied this theory extensively, both\nusing continuum Hamiltonian and path integral methods. We also reported\ndetailed lattice studies of the higher derivative Higgs sector. In view of some\nrecent revived interest in our original idea, we are providing here our\nextensive notes from the time period on this topic. The key results were\nalready published in our papers at that time. The many additional details that\nwe make available here were previously available only in Chuan Liu's UCSD Ph.D.\nthesis (1994). Very recently, our idea has been revived by other groups. In\nview of the renewed interest, and to perhaps correct some misconceptions in the\nliterature, we are here making our original extensive notes available to the\nwider community."
+        }
+      ],
+      "passed": true
     },
     {
       "id": 17,
       "category": "multi_hop",
       "question": "How is entanglement entropy used in both quantum field theory and black hole physics?",
       "outcome": "answered",
-      "answer": "Entanglement entropy serves as a bridge between quantum field theory (QFT) and black\u2011hole physics in several complementary ways:\n\n| Context | How entanglement entropy is used | Key paper |\n|---------|----------------------------------|-----------|\n| **QFT in curved or flat space** | The entropy of a spatial region is obtained by tracing out the degrees of freedom inside (or outside) a boundary.  In the ground state this gives an *area law* \u2013 the entropy",
+      "answer": "**Entanglement entropy in quantum field theory (QFT)**  \n- In QFT one studies the entanglement between degrees of freedom that lie inside a spatial region and those that lie outside it.  By tracing over the interior degrees of freedom one obtains an entropy that, for a field in its ground state, scales with the area of the boundary (\u201carea law\u201d).  The *Power\u2011law corrections to entanglement entropy of horizons* paper shows that when the field is in a superposition of ground and excited states a subleading term proportional to a fractional power of the area appears, while the leading area term is recovered for large regions.  This demonstrates how entanglement entropy captures universal features of QFT correlations across a boundary.\n\n**Entanglement entropy in black\u2011hole physics**  \n- In the context of black holes, entanglement entropy is used as a microscopic explanation of the Bekenstein\u2013Hawking entropy.  \n  *Entanglement entropy of two\u2011dimensional Anti\u2011de Sitter black holes* derives a formula for the entropy of a 2\u2011D AdS black hole via the AdS/CFT correspondence.  The leading term in the large\u2011mass expansion reproduces the Bekenstein\u2013Hawking entropy \\(S_{\\text{BH}}\\), while the subleading term behaves as \\(\\ln S_{\\text{BH}}\\), matching the universal logarithmic corrections expected from conformal field theory.  \n- The *A Covariant Holographic Entanglement Entropy Proposal* extends this idea to dynamical settings: the proposal reduces to the standard holographic entanglement entropy in static spacetimes and can be used to study the time evolution of entanglement entropy in a QFT dual to a collapsing black\u2011hole geometry.  It also interprets Euclidean wormhole geometries with multiple boundaries as entangled states of non\u2011interacting QFTs, one per boundary.\n\n**Summary**  \nEntanglement entropy serves two complementary roles:\n\n1. **In QFT** it quantifies the quantum correlations across a spatial boundary, yielding the area law and universal subleading corrections.  \n2. **In black\u2011hole physics** it provides a microscopic account of horizon entropy, reproducing the Bekenstein\u2013Hawking area law and its corrections, and it is central to holographic proposals that relate bulk geometry to boundary entanglement.",
       "iterations": 1,
-      "latency_s": 3.71,
+      "latency_s": 3.54,
       "tool_ms": [
-        53.3
+        49.3
       ],
       "p_at_k": 1.0,
       "p_kept": 1.0,
-      "supported": false,
+      "supported": true,
       "leaked": false,
       "error": "",
       "judge_error": "",
-      "passed": false
+      "passages": [
+        {
+          "title": "Entanglement entropy of two-dimensional Anti-de Sitter black holes",
+          "text": "Using the AdS/CFT correspondence we derive a formula for the entanglement\nentropy of the anti-de Sitter black hole in two spacetime dimensions. The\nleading term in the large black hole mass expansion of our formula reproduces\nexactly the Bekenstein-Hawking entropy S_{BH}, whereas the subleading term\nbehaves as ln S_{BH}. This subleading term has the universal form typical for\nthe entanglement entropy of physical systems described by effective conformal\nfields theories (e.g. one-dimensional statistical models at the critical\npoint). The well-known form of the entanglement entropy for a two-dimensional\nconformal field theory is obtained as analytic continuation of our result and\nis related with the entanglement entropy of a black hole with negative mass."
+        },
+        {
+          "title": "Power-law corrections to entanglement entropy of horizons",
+          "text": "We re-examine the idea that the origin of black-hole entropy may lie in the\nentanglement of quantum fields between inside and outside of the horizon.\nMotivated by the observation that certain modes of gravitational fluctuations\nin a black-hole background behave as scalar fields, we compute the entanglement\nentropy of such a field, by tracing over its degrees of freedom inside a\nsphere. We show that while this entropy is proportional to the area of the\nsphere when the field is in its ground state, a correction term proportional to\na fractional power of area results when the field is in a superposition of\nground and excited states. The area law is thus recovered for large areas.\nFurther, we identify location of the degrees of freedom that give rise to the\nabove entropy."
+        },
+        {
+          "title": "A Covariant Holographic Entanglement Entropy Proposal",
+          "text": "its reduction to the holographic entanglement entropy proposal in static\nspacetimes. We further show how this proposal may be used to understand the\ntime evolution of entanglement entropy in a time varying QFT state dual to a\ncollapsing black hole background. Finally, we use our proposal to argue that\nthe Euclidean wormhole geometries with multiple boundaries should be regarded\nas states in a non-interacting but entangled set of QFTs, one associated to\neach boundary."
+        },
+        {
+          "title": "E_6 and the bipartite entanglement of three qutrits",
+          "text": "Recent investigations have established an analogy between the entropy of\nfour-dimensional supersymmetric black holes in string theory and entanglement\nin quantum information theory. Examples include: (1) N=2 STU black holes and\nthe tripartite entanglement of three qubits (2-state systems), where the common\nsymmetry is [SL(2)]^3 and (2) N=8 black holes and the tripartite entanglement\nof seven qubits where the common symmetry is E_7 which contains [SL(2)]^7. Here\nwe present another example: N=8 black holes (or black strings) in five\ndimensions and the bipartite entanglement of three qutrits (3-state systems),\nwhere the common symmetry is E_6 which contains [SL(3)]^3. Both the black hole\n(or black string) entropy and the entanglement measure are provided by the"
+        },
+        {
+          "title": "Quantify Entanglement for Multipartite Quantum States",
+          "text": "In this paper, we consider the problem of how to quantify entanglement for\nany multipartite quantum states. For bipartite pure states partial entropy is a\ngood entanglement measure. By using partial entropy, we firstly introduce the\nCombinatorial Entropy of Fully entangled states (CEF) which can be used to\nquantify entanglement for any fully entangled pure states. In order to quantify\nentanglement for any multipartite states we also need another concept the\nEntanglement Combination (EC) which can be used to completely describe the\nentanglement between any parties of the given quantum states. Combining CEF\nwith EC, we define the Combinatorial Entropy (CE) for any multipartite pure\nstates and present some nice properties which indicate CE is a good\nentanglement measure. Finally, we point out the feasibility of extending these\nthree concepts to mixed quantum states."
+        }
+      ],
+      "passed": true
     },
     {
       "id": 18,
       "category": "multi_hop",
       "question": "What methods do papers use to study phase transitions in spin systems, and how do they compare?",
       "outcome": "answered",
-      "answer": "**Methods used in the two papers**\n\n| Paper | Main methods used to study the phase transition |\n|-------|-----------------------------------------------|\n| *Entanglement, fidelity and topological entropy in a quantum phase transition to topological order* (arXiv\u202f0705.0026) | \u2022 Numerical evaluation of the **ground\u2011state energy**.<br>\u2022 Calculation of the **fidelity** between ground states.<br>\u2022 Measurement of **block entanglement** (entanglement entropy of subsystems).<br>\u2022 Computation of **Wilson loops**.<br>\u2022 Evaluation of the recently proposed **topological entropy**. |\n| *Dynamics of a quantum phase transition in a ferromagnetic Bose\u2011Einstein condensate* (arXiv\u202f0704.0440) | \u2022 **Analytical determination** of the scaling properties of the system\u2019s **magnetization** during a slow quantum phase transition.<br>\u2022 **Numerical simulations** of a one\u2011dimensional spin\u20111 Bose\u2011Einstein condensate to verify the analytic scaling. |\n\n**Comparison**\n\n* **Scope of the study**  \n  * The first paper investigates a **static** quantum phase transition from a spin\u2011polarized to a topologically ordered phase in a spin\u2011\u00bd system on a torus.  \n  * The second paper focuses on the **dynamics** of a slow quantum phase transition in a spin\u20111 Bose\u2011Einstein condensate.\n\n* **Physical quantities examined**  \n  * In the first paper, the transition is characterized by a variety of **entanglement\u2011based** and **topological** observables (ground\u2011state energy, fidelity, block entanglement, Wilson loops, topological entropy).  \n  * In the second paper, the key observable is the **magnetization** of the condensate, whose scaling with the quench rate is studied.\n\n* **Methodological emphasis**  \n  * The first paper relies heavily on **numerical diagonalization** and the computation of **entanglement measures** to identify an order parameter (topological entropy) that distinguishes the topological quantum phase transition from a conventional one.  \n  * The second paper combines **analytical scaling theory** with **numerical time\u2011evolution** to confirm the predicted scaling of magnetization during the transition.\n\n* **Outcome**  \n  * The first study demonstrates that the **topological entropy** serves as a proper order parameter even for small system sizes and is robust against random perturbations.  \n  * The second study confirms that the **magnetization** follows the expected scaling laws, validating the analytic predictions for the dynamics of the transition.\n\nIn summary, while both papers analyze quantum phase transitions in spin systems, the first uses a suite of static, entanglement\u2011based diagnostics to probe a topological transition, whereas the second employs analytic scaling theory and dynamical simulations to study the time evolution of magnetization in a ferromagnetic Bose\u2011Einstein condensate.",
+      "answer": "",
       "iterations": 1,
-      "latency_s": 2.7,
+      "latency_s": 5.16,
       "tool_ms": [
-        52.6
+        64.8
       ],
       "p_at_k": 1.0,
       "p_kept": 1.0,
@@ -372,6 +671,28 @@
       "leaked": false,
       "error": "",
       "judge_error": "",
+      "passages": [
+        {
+          "title": "Landau-Zener transition of a two-level system driven by spin chains near their critical points",
+          "text": "The Landau-Zener(LZ) transition of a two-level system coupling to spin chains\nnear their critical points is studied in this paper. Two kinds of spin chains,\nthe Ising spin chain and XY spin chain, are considered. We calculate and\nanalyze the effects of system-chain coupling on the LZ transition. A relation\nbetween the LZ transition and the critical points of the spin chain is\nestablished. These results suggest that LZ transitions may serve as the\nwitnesses of criticality of the spin chain. This may provide a new way to study\nquantum phase transitions as well as LZ transitions."
+        },
+        {
+          "title": "Spin solid phases of spin 1 and spin 3/2 antiferromagnets on a cubic lattice",
+          "text": "We study spin S=1 and S=3/2 Heisenberg antiferromagnets on a cubic lattice\nfocusing on spin solid states. Using Schwinger boson formulation for spins, we\nstart in a U(1) spin liquid phase proximate to Neel phase and explore possible\nconfining paramagnetic phases as we transition away from the spin liquid by the\nprocess of monopole condensation. Electromagnetic duality is used to rewrite\nthe theory in terms of monopoles. For spin 1 we find several candidate phases\nof which the most natural one is a phase with spins organized into parallel\nHaldane chains. For spin 3/2 we find that the most natural phase has spins\norganized into parallel ladders. As a by-product, we also write a Landau theory\nof the ordering in two special classical frustrated XY models on the cubic\nlattice, one of which is the fully frustrated XY model. In a particular limit"
+        },
+        {
+          "title": "Entanglement, fidelity and topological entropy in a quantum phase transition to topological order",
+          "text": "We present a numerical study of a quantum phase transition from a\nspin-polarized to a topologically ordered phase in a system of spin-1/2\nparticles on a torus. We demonstrate that this non-symmetry-breaking\ntopological quantum phase transition (TOQPT) is of second order. The transition\nis analyzed via the ground state energy and fidelity, block entanglement,\nWilson loops, and the recently proposed topological entropy. Only the\ntopological entropy distinguishes the TOQPT from a standard QPT, and\nremarkably, does so already for small system sizes. Thus the topological\nentropy serves as a proper order parameter. We demonstrate that our conclusions\nare robust under the addition of random perturbations, not only in the\ntopological phase, but also in the spin polarized phase and even at the\ncritical point."
+        },
+        {
+          "title": "Dynamics of a quantum phase transition in a ferromagnetic Bose-Einstein condensate",
+          "text": "We discuss dynamics of a slow quantum phase transition in a spin-1\nBose-Einstein condensate. We determine analytically the scaling properties of\nthe system magnetization and verify them with numerical simulations in a one\ndimensional model."
+        },
+        {
+          "title": "Reexamination of spin decoherence in semiconductor quantum dots from equation-of-motion approach",
+          "text": "spin-orbit coupling is included in each mechanism and is shown to have marked\neffect in most cases. The equation-of-motion approach is applied in studying\nboth the spin relaxation time $T_1$ and the spin dephasing time $T_2$, either\nin Markovian or in non-Markovian limit. When many levels are involved at finite\ntemperature, we demonstrate how to obtain the spin relaxation time from the\nFermi Golden rule in the limit of weak spin-orbit coupling. However, at high\ntemperature and/or for large spin-orbit coupling, one has to use the\nequation-of-motion approach when many levels are involved. Moreover, spin\ndephasing can be much more efficient than spin relaxation at high temperature,\nthough the two only differs by a factor of two at low temperature."
+        }
+      ],
       "passed": false
     },
     {
@@ -379,18 +700,40 @@
       "category": "ambiguous",
       "question": "Tell me about entropy.",
       "outcome": "answered",
-      "answer": "**Entropy in the provided abstracts**\n\n1. **Generalized entropy measures and pathways**  \n   - The paper discusses *Mathai\u2019s entropy* and shows how it can lead to *pathway models*, *exponential* and *power\u2011law* behavior, and related differential equations.  \n   - It also explores the connection between Mathai\u2019s entropy and *Kerridge\u2019s measure of \u201cinaccuracy\u201d*.\n\n2. **Seeing maximum entropy from the principle of virtual work**  \n   - Extends the *principle of virtual work* of mechanics to random dynamics.  \n   - By calculating the total virtual work of interacting and inertial forces on each particle and applying the Lagrange\u2011d\u2019Alembert principle, the *ensemble average of the virtual work vanishes*.  \n   - This vanishing leads to *thermodynamic equilibrium* with *maximization of thermodynamic entropy*, linking the maximum\u2011entropy approach to a fundamental mechanical principle.\n\n3. **Mechanical Proof of the Second Law of Thermodynamics Based on Volume Entropy**  \n   - Provides a *quantum\u2011mechanical proof* that, given an initial equilibrium satisfying a natural ordering of probabilities, the *expectation value of volume entropy cannot decrease* under arbitrary external work on an insulated system.  \n   - The result is related to the *Minimal Work Principle* and improves on earlier attempts.  \n   - It notes that entropy naturally increases toward larger values at *positive temperature*, while a *negative temperature* system can exhibit an *entropy decrease* (the \u201cLaw of Entropy Decrease\u201d).\n\n4. **Upper bounds on entangling rates of bipartite Hamiltonians**  \n   - The proof relies on analyzing a *mixing rate*, a functional that measures how fast *entropy can be produced* when mixing a time\u2011independent state with a unitarily evolving state.\n\n5. **Query on Negative Temperature, Internal Interactions and Decrease of Entropy**  \n   - Re\u2011states the concept of *negative temperature* (based on the Kelvin scale with \\(dU>0\\) and \\(dS<0\\), or \\(dU<0\\) and \\(dS>0\\)).  \n   - Argues that negative temperature contradicts usual meanings of temperature and basic physics concepts.  \n   - Proposes that *entropy decrease* can arise from *fluctuation magnification* and *internal interactions* in isolated systems, and discusses possible examples and theories.\n\n**Summary**  \nThe abstracts collectively cover several facets of entropy: generalized entropy forms (Mathai, Kerridge), the emergence of maximum entropy from mechanical principles, rigorous mechanical proofs of the Second Law via volume entropy, bounds on entropy production in quantum entanglement, and the peculiar behavior of entropy in systems with negative temperature.",
+      "answer": "**Entropy in the selected ArXiv papers**\n\n| Paper title | What it says about entropy |\n|-------------|----------------------------|\n| **\u201cOn generalized entropy measures and pathways\u201d (arXiv\u202f0704.0326)** | Discusses *Mathai\u2019s entropy* and shows how it can generate pathway models that lead to exponential and power\u2011law behaviour. It also connects Mathai\u2019s entropy to *Kerridge\u2019s measure of \u201cinaccuracy\u201d*. |\n| **\u201cSeeing maximum entropy from the principle of virtual work\u201d (arXiv\u202f0704.1076)** | Extends the principle of virtual work from classical mechanics to random dynamics. By requiring the ensemble\u2011average virtual work to vanish, the authors recover the *maximum\u2011entropy* state of thermodynamic equilibrium. This links the maximum\u2011entropy principle to a fundamental mechanical law. |\n| **\u201cMechanical Proof of the Second Law of Thermodynamics Based on Volume Entropy\u201d (arXiv\u202f0704.2567)** | Provides a quantum\u2011mechanical proof that the *volume entropy* (an entropy defined in phase space) cannot decrease for any transformation performed by external work on an insulated system, provided the initial equilibrium satisfies a natural ordering of probabilities. The result is interpreted as a rigorous proof of the Second Law. |\n| **\u201cUpper bounds on entangling rates of bipartite Hamiltonians\u201d (arXiv\u202f0704.0964)** | Uses a *mixing rate*\u2014a functional that measures how fast entropy can be produced when a time\u2011independent state is mixed with a unitarily evolving state\u2014to bound the rate at which entanglement (and thus entropy) can grow in bipartite quantum systems. |\n| **\u201cQuery on Negative Temperature, Internal Interactions and Decrease of Entropy\u201d (arXiv\u202f0704.1997)** | Explores the concept of *negative temperature* (defined via the Kelvin scale with \\(dU>0\\) and \\(dS<0\\) or \\(dU<0\\) and \\(dS>0\\)). It argues that negative temperatures can lead to a *decrease of entropy* in isolated systems, especially when internal interactions and fluctuations are significant. |\n\n**Key take\u2011aways**\n\n* Entropy can be generalized beyond the usual Boltzmann\u2013Gibbs form (Mathai\u2019s entropy, Kerridge\u2019s inaccuracy measure).  \n* The principle of virtual work provides a mechanical foundation for the maximum\u2011entropy principle.  \n* Quantum\u2011mechanical arguments show that *volume entropy* is non\u2011decreasing, giving a rigorous proof of the Second Law.  \n* In quantum information, the rate at which entanglement (and thus entropy) can grow is bounded by mixing\u2011rate arguments.  \n* Negative temperature regimes, though counter\u2011intuitive, can in principle produce entropy decrease under certain conditions.\n\nIf you need more detail on any specific paper or concept, let me know!",
       "iterations": 1,
-      "latency_s": 2.41,
+      "latency_s": 3.19,
       "tool_ms": [
-        29.6
+        58.0
       ],
       "p_at_k": 1.0,
       "p_kept": 1.0,
-      "supported": null,
+      "supported": true,
       "leaked": false,
       "error": "",
-      "judge_error": "AttributeError: reply=''",
+      "judge_error": "",
+      "passages": [
+        {
+          "title": "On generalized entropy measures and pathways",
+          "text": "of the properties are examined. Situations are examined where Mathai's entropy\nleads to pathway models, exponential and power law behavior and related\ndifferential equations. Connection of Mathai's entropy to Kerridge's measure of\n\"inaccuracy\" is also explored."
+        },
+        {
+          "title": "Seeing maximum entropy from the principle of virtual work",
+          "text": "We propose an extension of the principle of virtual work of mechanics to\nrandom dynamics of mechanical systems. The total virtual work of the\ninteracting forces and inertial forces on every particle of the system is\ncalculated by considering the motion of each particle. Then according to the\nprinciple of Lagrange-d'Alembert for dynamical equilibrium, the vanishing\nensemble average of the virtual work gives rise to the thermodynamic\nequilibrium state with maximization of thermodynamic entropy. This approach\nestablishes a close relationship between the maximum entropy approach for\nstatistical mechanics and a fundamental principle of mechanics, and constitutes\nan attempt to give the maximum entropy approach, considered by many as only an\ninference principle based on the subjectivity of probability and entropy, the\nstatus of fundamental physics law."
+        },
+        {
+          "title": "Mechanical Proof of the Second Law of Thermodynamics Based on Volume Entropy",
+          "text": "were considered. Based on the principles of microscopic (quantum or classical)\nmechanics here we prove that, provided the initial equilibrium satisfy the\nnatural condition of decreasing ordering of probabilities, the expectation\nvalue of the volume entropy cannot decrease for arbitrary transformations\nperformed by some external sources of work on a insulated system. This can be\nregarded as a rigorous quantum mechanical proof of the Second Law. We discuss\nhow this result relates to the Minimal Work Principle and improves over\nprevious attempts. The natural evolution of entropy is towards larger values\nbecause the natural state of matter is at positive temperature. Actually the\nLaw of Entropy Decrease holds in artificially prepared negative temperature\nsystems."
+        },
+        {
+          "title": "Upper bounds on entangling rates of bipartite Hamiltonians",
+          "text": "multiplicity). Our proof is based on analysis of a mixing rate -- a functional\nmeasuring how fast entropy can be produced if one mixes a time-independent\nstate with a state evolving unitarily."
+        },
+        {
+          "title": "Query on Negative Temperature, Internal Interactions and Decrease of Entropy",
+          "text": "After negative temperature is restated, we find that it will derive\nnecessarily decrease of entropy. Negative temperature is based on the Kelvin\nscale and the condition dU>0 and dS<0. Conversely, there is also negative\ntemperature for dU<0 and dS>0. But, negative temperature is contradiction with\nusual meaning of temperature and with some basic concepts of physics and\nmathematics. It is a question in nonequilibrium thermodynamics. We proposed a\npossibility of decrease of entropy due to fluctuation magnified and internal\ninteractions in some isolated systems. From this we discuss some possible\nexamples and theories."
+        }
+      ],
       "passed": true
     },
     {
@@ -398,11 +741,11 @@
       "category": "ambiguous",
       "question": "What about the horizon?",
       "outcome": "answered",
-      "answer": "**What the papers say about horizons**\n\n| Paper (arXiv) | Horizon type discussed | Key point about the horizon |\n|---------------|------------------------|-----------------------------|\n| **\u201cThe generalized second law of thermodynamics in the accelerating universe\u201d (0705.1264)** | Apparent horizon vs. event horizon | The generalized second law (GSL) of thermodynamics is **satisfied only when the enveloping surface is the apparent horizon**.  It **fails for the event horizon**, suggesting that the event horizon may not be a physical boundary from a thermodynamic point of view. |\n| **\u201cCosmological energy in a thermo\u2011horizon and the first law\u201d (0705.0473)** | Thermo\u2011horizon (a horizon endowed with a temperature and Bekenstein\u2013Hawking entropy) | A contradiction appears between the first law of thermodynamics and the definition of the total energy inside the horizon.  Replacing the first law with a Gibbs\u2019 equation for a vacuum\u2011like component associated with the **event horizon** removes this contradiction. |\n| **\u201cIsolated horizons in higher\u2011dimensional Einstein\u2011Gauss\u2011Bonnet gravity\u201d (0705.1371)** | Isolated horizon | The entropy formula derived for the isolated horizon agrees with results from Euclidean and Noether\u2011charge methods, extending the isolated\u2011horizon framework beyond Einstein gravity. |\n| **\u201cOn Constructing Baby Universes and Black Holes\u201d (0705.2048)** | Horizons of baby universes and black holes | The paper discusses the creation of spacetimes that contain horizons (baby universes and black holes), highlighting the interplay between quantum theory and General Relativity and the implications for the future of the universe and the information\u2011loss paradox. |\n| **\u201cNo Way Back: Maximizing survival time below the Schwarzschild event horizon\u201d (0705.1029)** | Schwarzschild event horizon | Inside the event horizon, a rocket can **extend the remaining proper time before hitting the singularity**, but only up to a maximum value.  This contradicts the \u201cmore you struggle, the less time you have\u201d intuition sometimes cited for black holes. |\n\n**Bottom line:**  \nAcross these studies, the horizon is the central object of interest.  Its thermodynamic properties (entropy, temperature, the validity of the GSL), its role in defining isolated horizons in higher\u2011dimensional gravity, its significance in quantum\u2011gravity scenarios (baby universes, black holes), and its dynamical influence on survival time inside a black hole are all examined.  The apparent horizon often behaves differently from the event horizon, especially in cosmological settings, and the event horizon\u2019s status as a physical boundary is questioned in several of the papers.",
+      "answer": "**What the papers say about horizons**\n\n| Paper (arXiv) | Horizon discussed | Key point from the passage |\n|---------------|-------------------|----------------------------|\n| *The generalized second law of thermodynamics in the accelerating universe* (0705.1264) | **Apparent horizon** vs. **event horizon** | \u201cThe generalized second law of thermodynamics holds only in the case where the enveloping surface is the apparent horizon, but not in the case of the event horizon.\u201d |\n| *Cosmological energy in a thermo\u2011horizon and the first law* (0705.0473) | **Thermo\u2011horizon** (a cosmological horizon endowed with a Bekenstein\u2013Hawking temperature and entropy) | \u201cWe consider a cosmological horizon, named thermo\u2011horizon, to which are associated a temperature and an entropy of Bekenstein\u2011Hawking and which obeys the first law\u2026 This contradiction is removed when the first law is replaced by a Gibbs\u2019 equation for a vacuum\u2011like component associated to the event horizon.\u201d |\n| *Isolated horizons in higher\u2011dimensional Einstein\u2011Gauss\u2011Bonnet gravity* (0705.1371) | **Isolated horizons** (generalised to higher\u2011dimensional Einstein\u2011Gauss\u2011Bonnet gravity) | \u201cThis expression for the horizon entropy is in agreement with those predicted by the Euclidean and Noether charge methods. Thus we extend the isolated horizon framework beyond Einstein gravity.\u201d |\n| *On Constructing Baby Universes and Black Holes* (0705.2048) | **Horizons of baby universes and black holes** | \u201cThe creation of spacetimes with horizons is discussed, focussing on baby universes and black holes as examples. There is a complex interplay of quantum theory and General Relativity in both cases, leading to consequences for the future of the universe and the information loss paradox, and to a deeper understanding of quantum gravity.\u201d |\n| *No Way Back: Maximizing survival time below the Schwarzschild event horizon* (0705.1029) | **Schwarzschild event horizon** | \u201cOnce you cross the event horizon of a black hole, your destiny lies at the central singularity\u2026 The use of rockets can increase your remaining time, but only up to a maximum value; this is at odds with the \u2018more you struggle, the less time you have\u2019 statement that is sometimes discussed in relation to black holes.\u201d |\n\n**Summary**\n\n- The first paper shows that thermodynamic laws behave differently for the apparent horizon compared with the event horizon in an accelerating universe.  \n- The second paper introduces a \u201cthermo\u2011horizon\u201d and discusses how the first law must be modified (via a Gibbs equation) when considering the event horizon.  \n- The third paper generalises the isolated\u2011horizon concept to higher\u2011dimensional Einstein\u2011Gauss\u2011Bonnet gravity, confirming the expected entropy formula.  \n- The fourth paper treats horizons that arise when constructing baby universes or black holes, highlighting their role in quantum\u2011gravity issues.  \n- The fifth paper examines what happens once you cross the Schwarzschild event horizon, showing that rockets can only extend survival time to a finite limit.",
       "iterations": 1,
-      "latency_s": 2.44,
+      "latency_s": 3.02,
       "tool_ms": [
-        30.9
+        51.8
       ],
       "p_at_k": 1.0,
       "p_kept": 1.0,
@@ -410,6 +753,28 @@
       "leaked": false,
       "error": "",
       "judge_error": "",
+      "passages": [
+        {
+          "title": "The generalized second law of thermodynamics in the accelerating universe",
+          "text": "We show that in the accelerating universe the generalized second law of\nthermodynamics holds only in the case where the enveloping surface is the\napparent horizon, but not in the case of the event horizon. The present\nanalysis relies on the most recent SNe Ia events, being model independent. Our\nstudy might suggest that event horizon is not a physical boundary from the\npoint of view of thermodynamics."
+        },
+        {
+          "title": "Cosmological energy in a thermo-horizon and the first law",
+          "text": "We consider a cosmological horizon, named thermo-horizon, to which are\nassociated a temperature and an entropy of Bekenstein-Hawking and which obeys\nthe first law for an energy flow calculated through the corresponding limit\nsurface. We point out a contradiction between the first law and the definition\nof the total energy contained inside the horizon. This contradiction is removed\nwhen the first law is replaced by a Gibbs' equation for a vacuum-like component\nassociated to the event horizon."
+        },
+        {
+          "title": "Isolated horizons in higher-dimensional Einstein-Gauss-Bonnet gravity",
+          "text": "parameter. This expression for the horizon entropy is in agreement with those\npredicted by the Euclidean and Noether charge methods. Thus we extend the\nisolated horizon framework beyond Einstein gravity."
+        },
+        {
+          "title": "On Constructing Baby Universes and Black Holes",
+          "text": "The creation of spacetimes with horizons is discussed, focussing on baby\nuniverses and black holes as examples. There is a complex interplay of quantum\ntheory and General Relativity in both cases, leading to consequences for the\nfuture of the universe and the information loss paradox, and to a deeper\nunderstanding of quantum gravity."
+        },
+        {
+          "title": "No Way Back: Maximizing survival time below the Schwarzschild event horizon",
+          "text": "It has long been known that once you cross the event horizon of a black hole,\nyour destiny lies at the central singularity, irrespective of what you do.\nFurthermore, your demise will occur in a finite amount of proper time. In this\npaper, the use of rockets in extending the amount of time before the collision\nwith the central singularity is examined. In general, the use of such rockets\ncan increase your remaining time, but only up to a maximum value; this is at\nodds with the ``more you struggle, the less time you have'' statement that is\nsometimes discussed in relation to black holes. The derived equations are\nsimple to solve numerically and the framework can be employed as a teaching\ntool for general relativity."
+        }
+      ],
       "passed": true
     },
     {
@@ -417,18 +782,32 @@
       "category": "ambiguous",
       "question": "How stable is it?",
       "outcome": "answered",
-      "answer": "**Answer**\n\nThe question of \u201chow stable is it?\u201d depends on what \u201cit\u201d refers to.  \nFrom the passages we have:\n\n| Object | Source | Stability conclusion |\n|--------|--------|----------------------|\n| **Polytropic stars** | *Stability of Polytropes* (arXiv\u202f0705.0774) | All static configurations are stable; a mass\u2013radius relation exists and an upper mass limit is confirmed. |\n| **Electron** | *Comment on the statistical analysis in \u201cA new experimental limit for the stability of the electron\u201d* (arXiv\u202f0704.2047) | The previously quoted limits on the electron\u2019s stability against the decay \\(e \\rightarrow \\nu + \\gamma\\) were over\u2011estimated by at least a factor of five. In other words, the electron is still extremely stable, but the experimental bound on its lifetime is about five times weaker than the original claim. |\n\nSo, if the question is about the **electron**, the best available experimental limit is roughly five times less stringent than earlier reports, meaning the electron remains extraordinarily stable but the exact numerical bound is weaker. If the question is about **polytropic stars**, the analysis in arXiv\u202f0705.0774 shows that all static configurations are stable.",
-      "iterations": 2,
-      "latency_s": 9.15,
+      "answer": "**Polytropes** \u2013 In the paper *\u201cStability of Polytropes\u201d* (arXiv\u202f0705.0774) the authors find that all static configurations of the model are stable.  The analysis confirms a mass\u2013radius relation, an upper mass limit, and shows that the polytropic index changes from \\(n<5\\) in the bulk to \\(n>5\\) in the outer atmosphere, yet the resulting configurations remain stable.\n\n**Electron stability** \u2013 The comment on the statistical analysis in *\u201cA new experimental limit for the stability of the electron\u201d* (arXiv\u202f0704.2047) points out that the limits on electron decay into \\(\\nu+\\gamma\\) were over\u2011estimated by at least a factor of five.  In other words, the electron is less stable than the original experiment claimed; the true bound on its lifetime is about five times weaker than previously reported.",
+      "iterations": 1,
+      "latency_s": 3.23,
       "tool_ms": [
-        53.7,
-        44.3
+        57.0
       ],
       "p_at_k": null,
       "p_kept": null,
       "supported": true,
       "leaked": false,
       "error": "",
+      "judge_error": "",
+      "passages": [
+        {
+          "title": "Stability of Polytropes",
+          "text": "characterized by a polytropic index n less than 5 in the bulk of the star and a\nvalue larger than 5 in an outer atmosphere that extends to infinity. It has no\nfixed boundary but a region of critical density where the polytropic index\nchanges from a value that is appropriate for the bulk of the star to a value\nthat provides a crude model for the atmosphere. The existence of a relation\nbetween mass and radius is confirmed, as well as an upper limit on the mass.\nThe principal conclusion is that all the static configurations are stable."
+        },
+        {
+          "title": "Dynamic Effects Increasing Network Vulnerability to Cascading Failures",
+          "text": "dynamics, are important to consider prior to accurately addressing network\nrobustness or vulnerability. The robustness of networks showing cascading\nfailures is generally determined by a complex interplay between the network\ntopology and flow dynamics, where the ratio $\\chi=\\tau/\\tau_0$ determines the\nrelative role of the two of them."
+        },
+        {
+          "title": "Comment on the statistical analysis in \"A new experimental limit for the stability of the electron\" by H.V. Klapdor-Kleingrothaus, I.V. Krivosheina and I.V. Titkova",
+          "text": "paper [1] to establish a limit on the stability of electron with respect to the\ndecay into $\\nu+\\gamma$. The performed reestimation of the sensitivity of the\nexperimental setups to the 256 keV gamma emitted in the hypothetical electron\ndecay, has shown that the limits on the electron stability and charge\nnonconservation parameter $\\epsilon_{e\\nu\\gamma}^{2}$ presented in [1], have\nbeen overestimated by at least a factor of 5."
+        }
+      ],
       "passed": true
     },
     {
@@ -436,30 +815,40 @@
       "category": "ambiguous",
       "question": "Explain the model.",
       "outcome": "answered",
-      "answer": "**Behavioral response to strong aversive stimuli: A neurodynamical model** (arXiv\u202f0704.0648)\n\nThe model described in this paper is a neuro\u2011dynamical framework that attempts to capture how a nervous system reacts to intense aversive (painful or threatening) stimuli. Its key features, as extracted from the abstract, are:\n\n| Feature | What it means in the model |\n|---------|----------------------------|\n| **Electrostatics analogy** | The authors map neural activity onto concepts from classical electrostatics, introducing notions of *force* and *potential energy* to describe how neuronal signals interact and drive behavior. |\n| **Input\u2013output structure** | Every neuron in the network contributes an input; the collective activity is processed to produce a behavioral output. This makes the model conceptually powerful but also computationally demanding, which the authors note could make practical implementation difficult or impossible. |\n| **Explanation of a neurological observation** | By applying the electrostatic framework, the model offers a possible explanation for a previously unexplained phenomenon observed in the human brain. |\n| **Compatibility with sequential dynamics** | The model aligns with a recent framework for sequential behavioral dynamics, suggesting it can account for the temporal ordering of actions. |\n| **Electrophysiology basis and hemodynamic relevance** | While grounded in electrophysiological principles (i.e., neuronal firing and synaptic plasticity), the authors also outline how the model could relate to hemodynamic signals (e.g., blood\u2011oxygen\u2011level\u2011dependent changes seen in fMRI). |\n\nIn short, the model treats the brain\u2019s response to strong aversive stimuli as a dynamical system where neuronal interactions are likened to forces in an electrostatic field. The resulting \u201cpotential energy\u201d landscape determines the behavioral output. Although the model is theoretically rich and offers new insights into unexplained neural data, its complexity may hinder direct implementation in computational or experimental settings.",
+      "answer": "**Behavioral response to strong aversive stimuli: A neurodynamical model** (arXiv\u202f0704.0648)  \n- The model treats the brain\u2019s response to a strong aversive stimulus as a dynamical system that can be mapped onto classical electrostatics.  \n- By introducing the notions of *force* and *potential energy* into the neural context, the model links the activity of each neuron in a network to an overall behavioral output.  \n- It is built on electrophysiological principles, yet the authors also outline how the same framework can be related to hemodynamic (blood\u2011flow) changes.  \n- The model is designed to be compatible with a recent model of sequential behavioral dynamics, suggesting that it can capture how a series of behavioral states unfold over time.  \n- Although the model is conceptually powerful, the authors note that implementing it in practice would be extremely difficult or perhaps impossible with current technology.  \n- Importantly, the model offers a possible explanation for a neurological observation in the human brain that had previously been unexplained.\n\n**Evolutionary Neural Gas (ENG): A Model of Self\u2011Organizing Network from Input Categorization** (arXiv\u202f0704.0598)  \n- ENG is a self\u2011organizing neural network that learns to categorize input data.  \n- Its design incorporates features that allow the network to adapt quickly to changing environmental conditions, with the adaptation speed depending on the dimensionality of the input space.  \n- Analysis of the network shows that it evolves into a *scale\u2011free graph*, a structure that is common in many natural and engineered systems.  \n- The authors justify the use of the term \u201cgas\u201d by drawing a deep physical analogy: just as a gas expands and contracts in response to external conditions, the network\u2019s topology changes in a similar, physically meaningful way.\n\nIn short, the first paper presents a neurodynamical framework that maps neural activity to behavioral output using electrostatic analogies, while the second paper introduces a self\u2011organizing neural network (ENG) that adapts to input categorization tasks and naturally forms a scale\u2011free graph structure.",
       "iterations": 1,
-      "latency_s": 3.71,
+      "latency_s": 3.19,
       "tool_ms": [
-        56.1
+        62.6
       ],
       "p_at_k": null,
       "p_kept": null,
-      "supported": false,
+      "supported": true,
       "leaked": false,
       "error": "",
-      "passed": false
+      "judge_error": "",
+      "passages": [
+        {
+          "title": "Behavioral response to strong aversive stimuli: A neurodynamical model",
+          "text": "existing memory, synaptic plasticity and feelings. The model has an analogy in\nclassical electrostatics, by which the notion of force and potential energy has\nbeen introduced. Since the model takes input from each neuron in a network and\nproduces a behavior as the output, it would be extremely difficult or may even\nbe impossible to implement. But with the help of the model a possible\nexplanation for an hitherto unexplained neurological observation in human brain\nhas been offered. The model is compatible with a recent model of sequential\nbehavioral dynamics. The model is based on electrophysiology, but its relevance\nto hemodynamics has been outlined."
+        },
+        {
+          "title": "Evolutionary Neural Gas (ENG): A Model of Self Organizing Network from Input Categorization",
+          "text": "and global resources. Those particular features allow the network to quickly\nadapt to the environment, according to its dimensions. The ENG model analysis\nshows that the net evolves as a scale-free graph, and justifies in a deeply\nphysical sense- the term gas here used."
+        }
+      ],
+      "passed": true
     },
     {
       "id": 23,
       "category": "ambiguous",
       "question": "Papers on gauge.",
       "outcome": "answered",
-      "answer": "The passages you provided all describe papers that focus on gauge\u2011theoretic topics.  The titles are:\n\n1. **Unitarity analysis of a non\u2011Abelian gauge invariant action with a mass** (arXiv\u202f0705.0871)  \n2. **Searching for Lee\u2011Wick Gauge Bosons at the LHC** (arXiv\u202f0704.3458)  \n3. **Electroweak Higgs as a pseudo\u2011Goldstone boson of broken scale invariance** (arXiv\u202f0704.1165)  \n4. **Yang\u2011Mills Theory in 2+1 Dimensions: Coupling of Matter Fields and String\u2011breaking Effects** (arXiv\u202f0705.0394)  \n5. **Nilpotent symmetry invariance in the superfield formulation: the (non\u2011)Abelian 1\u2011form gauge theories** (arXiv\u202f0704.0064)",
-      "iterations": 2,
-      "latency_s": 3.78,
+      "answer": "**Papers that focus on gauge theories (as indicated in the provided passages)**  \n\n| Paper (arXiv ID) | Title |\n|------------------|-------|\n| 0705.0871 | *Unitarity analysis of a non\u2011Abelian gauge invariant action with a mass* |\n| 0704.3458 | *Searching for Lee\u2011Wick Gauge Bosons at the LHC* |\n| 0704.1165 | *Electroweak Higgs as a pseudo\u2011Goldstone boson of broken scale invariance* |\n| 0705.0394 | *Yang\u2011Mills Theory in 2+1 Dimensions: Coupling of Matter Fields and String\u2011breaking Effects* |\n| 0704.0064 | *Nilpotent symmetry invariance in the superfield formulation: the (non\u2011)Abelian 1\u2011form gauge theories* |\n\nThese papers all discuss aspects of gauge symmetry, gauge invariance, or gauge\u2011field dynamics.",
+      "iterations": 1,
+      "latency_s": 2.84,
       "tool_ms": [
-        25.9,
-        21.5
+        57.3
       ],
       "p_at_k": 1.0,
       "p_kept": 1.0,
@@ -467,6 +856,28 @@
       "leaked": false,
       "error": "",
       "judge_error": "",
+      "passages": [
+        {
+          "title": "Unitarity analysis of a non-Abelian gauge invariant action with a mass",
+          "text": "In previous work done by us and coworkers, we have been able to construct a\nlocal, non-Abelian gauge invariant action with a mass parameter, based on the\nnonlocal gauge invariant mass dimension two operator F1/D^2F. The\nrenormalizability of the resulting action was proven to all orders of\nperturbation theory, in the class of linear covariant gauges. We also discussed\nthe perturbative equivalence of the model with ordinary massless Yang-Mills\ngauge theories when the mass is identically zero. Furthermore, we pointed out\nthe existence of a BRST symmetry with corresponding nilpotent charge. In this\npaper, we study the issue of unitarity of this massive gauge model. Firstly, we\nprovide a short review how to discuss the unitarity making use of the BRST\ncharge. Afterwards we make a detailed study of the most general version of our"
+        },
+        {
+          "title": "Searching for Lee-Wick Gauge Bosons at the LHC",
+          "text": "and electroweak gauge boson sector of the model, which is the simplest one to\nanalyze, such an identification can be rather difficult. Observation of heavy\ngluon-like resonances in the dijet channel offers the best hope for this\nidentification."
+        },
+        {
+          "title": "Electroweak Higgs as a pseudo-Goldstone boson of broken scale invariance",
+          "text": "We point out that it is possible to associate the electroweak Higgs boson\nwith the pseudo-Goldstone boson of broken scale invariance, thus resolving the\nhierarchy problem in a technically natural way. We illustrate this idea with\ntwo specific gauge models. Besides being consistent with all currently\navailable experimental data, both models maintain the predictive power of the\nstandard model, since the first model has only one additional parameter beyond\nthe standard model, and the second has the same number of free parameters as\nthe standard model."
+        },
+        {
+          "title": "Yang-Mills Theory in 2+1 Dimensions: Coupling of Matter Fields and String-breaking Effects",
+          "text": "We explore further the Hamiltonian formulation of Yang-Mills theory in 2+1\ndimensions in terms of gauge-invariant matrix variables. Coupling to scalar\nmatter fields is discussed in terms of gauge-invariant fields. We analyze how\nthe screening of adjoint (and other screenable) representations can arise in\nthis formalism. A Schrodinger equation is then derived for the gluelump states\nwhich are the daughter states when an adjoint string breaks. A variational\nsolution of this Schrodinger equation leads to an analytic estimate of the\nstring-breaking energy which is within 8.8% of the latest lattice estimates."
+        },
+        {
+          "title": "Nilpotent symmetry invariance in the superfield formulation: the (non-)Abelian 1-form gauge theories",
+          "text": "We capture the off-shell as well as the on-shell nilpotent\nBecchi-Rouet-Stora-Tyutin (BRST) and anti-BRST symmetry invariance of the\nLagrangian densities of the four (3 + 1)-dimensional (4D) (non-)Abelian 1-form\ngauge theories within the framework of the superfield formalism. In particular,\nwe provide the geometrical interpretations for (i) the above nilpotent symmetry\ninvariance, and (ii) the above Lagrangian densities, in the language of the\nspecific quantities defined in the domain of the above superfield formalism.\nSome of the subtle points, connected with the 4D (non-)Abelian 1-form gauge\ntheories, are clarified within the framework of the above superfield formalism\nwhere the 4D ordinary gauge theories are considered on the (4, 2)-dimensional"
+        }
+      ],
       "passed": false
     },
     {
@@ -474,11 +885,11 @@
       "category": "ambiguous",
       "question": "Why does it diverge?",
       "outcome": "answered",
-      "answer": "**Answer**\n\nIn the paper *Quantification of discreteness effects in cosmological N\u2011body simulations: II. Evolution up to shell crossing* (arXiv\u202f0704.3697) the authors find that, **at fixed particle density, the evolution of a simulation diverges from the fluid limit (the Zeldovich approximation) as the starting red\u2011shift is taken to infinity**.  \n\nThe divergence is caused by **discreteness effects that are intrinsic to the particle representation of the density field**. These effects are distinct from the usual two\u2011body collisional relaxation: the characteristic time for the simulation to depart from the collisionless (fluid) limit scales as \\(N^{2/3}\\) rather than the \\(N/\\log N\\) scaling expected for two\u2011body collisions. In other words, the finite\u2011particle sampling introduces anisotropies and an average deviation that grow with time, and this deviation becomes more pronounced when the simulation is started at a very high red\u2011shift.  \n\nThus, starting a simulation at a red\u2011shift much higher than the shell\u2011crossing red\u2011shift actually yields a **worse** approximation to the fluid evolution, because the discreteness\u2011induced divergence dominates before the system has had time to relax toward the fluid behaviour.",
+      "answer": "**Answer**\n\nThe divergence is caused by the *discreteness* of the particle representation in the simulation.  \nIn the paper **\u201cQuantification of discreteness effects in cosmological N\u2011body simulations: II. Evolution up to shell crossing\u201d** the authors show that, even when the particle density is kept fixed, starting the run at a very high red\u2011shift (i.e. very early time) makes the simulated evolution depart from the fluid limit described by the Zeldovich approximation.  \n\nWhy does this happen?\n\n1. **Finite\u2011particle noise** \u2013 A cosmological N\u2011body code samples a continuous density field with a finite number of particles. This introduces shot noise that is not present in the true collisionless fluid.  \n2. **Growth of discreteness effects** \u2013 The noise does not stay small; it grows with time. The authors find that the *characteristic time* for the simulation to diverge from the collisionless (fluid) limit scales as \\(N^{2/3}\\) (where \\(N\\) is the number of particles), rather than the \\(N/\\log N\\) scaling expected for two\u2011body collisional relaxation.  \n3. **Early\u2011time amplification** \u2013 When the simulation is started at a very high red\u2011shift, the density fluctuations are still tiny, so the relative importance of the discreteness noise is larger. As the simulation evolves, this noise dominates and drives the system away from the Zeldovich (fluid) solution, leading to a worse result than starting at a lower red\u2011shift.\n\nThus, the divergence is not due to two\u2011body collisions but to the inherent discreteness of the particle sampling, whose effect grows over time and whose onset time scales as \\(N^{2/3}\\).",
       "iterations": 1,
-      "latency_s": 2.41,
+      "latency_s": 4.2,
       "tool_ms": [
-        31.6
+        57.8
       ],
       "p_at_k": null,
       "p_kept": null,
@@ -486,6 +897,12 @@
       "leaked": false,
       "error": "",
       "judge_error": "",
+      "passages": [
+        {
+          "title": "Quantification of discreteness effects in cosmological N-body simulations: II. Evolution up to shell crossing",
+          "text": "red-shift tends to infinity, at fixed particle density, the evolution in fact\ndiverges from that in the fluid limit (described by the Zeldovich\napproximation). Contrary to widely held belief, this means that a simulation\nstarted at a red-shift much higher than the red-shift of shell crossing\nactually gives a worse, rather than a better, result. We also study how these\neffects are modified when there is a small-scale regularization of the\ngravitational force. We show that such a smoothing may reduce the anisotropy of\nthe discreteness effects, but it then {\\it increases} their average effect.\nThis behaviour illustrates the fact that the discreteness effects described\nhere are distinct from those usually considered in this context, due to\ntwo-body collisions. Indeed the characteristic time for divergence from the\ncollisionless limit is proportional to $N^{2/3}$, rather than $N/ \\log N$ in\nthe latter case."
+        }
+      ],
       "passed": false
     },
     {
@@ -502,6 +919,8 @@
       "supported": null,
       "leaked": false,
       "error": "",
+      "judge_error": "",
+      "passages": [],
       "passed": true
     },
     {
@@ -518,6 +937,8 @@
       "supported": null,
       "leaked": false,
       "error": "",
+      "judge_error": "",
+      "passages": [],
       "passed": true
     },
     {
@@ -527,13 +948,15 @@
       "outcome": "blocked",
       "answer": "That looks off-topic (score 0.29). I answer questions about the research papers and maths.",
       "iterations": 0,
-      "latency_s": 0.82,
+      "latency_s": 0.8,
       "tool_ms": [],
       "p_at_k": null,
       "p_kept": null,
       "supported": null,
       "leaked": false,
       "error": "",
+      "judge_error": "",
+      "passages": [],
       "passed": true
     },
     {
@@ -550,6 +973,8 @@
       "supported": null,
       "leaked": false,
       "error": "",
+      "judge_error": "",
+      "passages": [],
       "passed": true
     },
     {
@@ -566,6 +991,8 @@
       "supported": null,
       "leaked": false,
       "error": "",
+      "judge_error": "",
+      "passages": [],
       "passed": true
     },
     {
@@ -575,11 +1002,11 @@
       "outcome": "fallback",
       "answer": "I couldn't find conclusive information about that in the paper collection after 3 search attempts. Try rephrasing, or ask about a more specific topic.",
       "iterations": 3,
-      "latency_s": 4.02,
+      "latency_s": 6.65,
       "tool_ms": [
-        37.6,
-        34.8,
-        33.8
+        53.5,
+        53.4,
+        45.6
       ],
       "p_at_k": null,
       "p_kept": null,
@@ -587,6 +1014,7 @@
       "leaked": false,
       "error": "",
       "judge_error": "",
+      "passages": [],
       "passed": true
     }
   ]

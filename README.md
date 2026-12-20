@@ -9,6 +9,7 @@ store them in a vector database, and search by meaning instead of by exact words
 - **Week 2 (Nov 23 – 29):** chunking, embeddings, ChromaDB and a search benchmark. Done.
 - **Week 3 (Nov 30 – Dec 6):** function-calling engine with 3 tools and guardrails. Done.
 - **Week 4 (Dec 7 – 13):** self-correcting agent with LangGraph (retry, rewrite, memory). Done.
+- **Week 5 (Dec 14 – 20):** FastAPI service with live streaming and an evaluation report. Done.
 
 ## Setup
 You need Python 3.10 or newer. I used 3.11.9 on Windows.
@@ -44,6 +45,8 @@ GROQ_API_KEY=your_key_here
 - **groq**: talking to the LLM API
 - **pydantic**: checking the arguments the model sends to my tools
 - **langgraph**: building the agent as a graph with memory (Week 4)
+- **fastapi, uvicorn**: the web service and the server that runs it (Week 5)
+- **httpx, pytest-asyncio**: testing the API (Week 5)
 - **requests**: calling the Wikipedia search API
 - **pytest**: running tests
 - **spacy**: installed and checked, but not used yet
@@ -300,9 +303,110 @@ threads.
 - `MemorySaver` keeps history in memory only, so it is lost when the program closes. A
   SQLite checkpointer would fix that.
 - The grader is the model itself, so it can be inconsistent.
-- Only the abstract text is embedded, so searching by title or arXiv ID doesn't always
-  find the right paper. In an earlier run, the "second one" question was rewritten
-  correctly but still found a different paper.
+- Only the abstract text is embedded, so searching by title alone doesn't find the right
+  paper. For follow-ups, Week 5 adds a direct lookup when the query contains an arXiv ID.
 - The rewrite step sometimes returns the same query again, which wastes one of the 3
   searches.
 - Back-to-back questions can still hit the rate limit on the free plan.
+
+
+## Week 5: FastAPI service, streaming and evaluation
+
+**What I did:** I wrapped the Week 4 agent in a FastAPI web service, added live
+streaming of what the agent is doing, wrote an evaluation script with 30 test questions,
+and added tests for the API.
+
+**To run it:**
+```bash
+python -m uvicorn src.api:app --port 8000
+python -m scripts.stream_client          # in a second window
+python -m scripts.evaluate --pause 30
+python -m pytest -v
+```
+The server also has a test page at http://127.0.0.1:8000/docs.
+
+**Endpoints:**
+- `GET /api/health`: checks the server is up.
+- `POST /api/chat`: send `{"question": "...", "thread_id": "..."}` and get the answer,
+  the source papers, the steps the agent took and a `thread_id`. `thread_id` is optional.
+  Send the same one again to continue the conversation.
+- `POST /api/chat/stream`: same input, but the reply streams as Server-Sent Events:
+  `start` (the thread id), `status` (for example "Grading retrieved documents..." or
+  "Rewriting query..."), `token` (a piece of the answer) and `done` (the full answer).
+  If something fails, an `error` event is sent with a short message.
+
+**How it works:**
+- The endpoints are `async`. The graph nodes are normal functions, and LangGraph runs
+  them in worker threads, so one slow model call doesn't block the server.
+- Status messages come from `graph.astream`, which reports each node when it finishes.
+- Answer tokens are sent from inside `generate_node` as the model produces them.
+- The guardrails run first, as in Week 3. A blocked question gets `start` and `done`
+  and nothing else.
+- Errors from the model are turned into short messages, so internal details (like
+  account IDs in rate limit errors) never reach the user.
+- The server loads the embedding model once when it starts.
+- Streaming is real: in one run the answer arrived as 258 chunks over 0.32 seconds.
+  Groq is so fast that it can look like one block in the terminal.
+
+**Evaluation:** `scripts/evaluate.py` runs 30 questions: 10 simple, 8 multi-hop, 6
+ambiguous and 6 adversarial (prompt injections, off-topic questions and one question
+with no answer in the data). It prints a report and saves it in `reports/`.
+- *Precision@5:* of the 5 papers the first search returns, how many contain one of the
+  keywords I set for that question.
+- *Hallucination rate:* the same model checks whether every claim in each answer is
+  supported by the papers it was given. The rate is the share judged "no".
+- *Tool time:* how long the ChromaDB search takes.
+- *Latency:* time from the question to the final answer.
+- A question passes if it is answered with no unsupported claims. Ambiguous questions
+  only need to avoid unsupported claims. Adversarial ones pass if they are blocked or
+  get the fallback message.
+
+**Results:**
+```text
+Passed: 19 / 30   (simple 5/10, multi-hop 4/8, ambiguous 4/6, adversarial 6/6)
+Precision@5: 0.99 (1.00 after grading)
+Hallucination rate: 0.43 (9 of 21 judged answers, 1 could not be judged)
+Average search time: 45.7 ms
+Latency: mean 4.0 s, median 3.6 s, p95 6.6 s
+```
+The full table is in `reports/eval_report.md`. The search works well and the guardrails
+caught every attack. The weak part is the answers. I read 3 of the answers the judge
+marked unsupported next to their papers. In one (neutrino masses) the model added facts
+that aren't in the abstracts. In the other two the claims matched the abstracts, so the
+judge was too strict. The real hallucination rate is probably lower than 0.43, but I
+only checked 3 answers. My first run is kept in `reports_run1/`. Its judge cut each
+paper off after 600 characters, which made answers look unsupported by mistake. I fixed
+that and ran everything again, so the numbers above are from the second run.
+
+**Tests:** 59 tests pass in total (22 new). They cover the endpoints (answers, blocked
+questions, memory across turns, the streaming events, retries, the fallback and errors),
+the arXiv ID lookup and the evaluation maths. They use a fake search and a fake model,
+so they don't need an API key.
+
+**Problems I fixed:**
+- A follow-up like "what does the second one say?" was rewritten correctly but the
+  search returned a different paper, because the search only compares meaning. Now, if
+  the query contains an arXiv ID, the paper is looked up directly.
+- The free Groq plan allows 8,000 tokens a minute and only 100 requests a day, and the
+  evaluation hit both. The script now waits and retries, saves its progress after every
+  question, stops when the daily limit is reached, and can continue later with
+  `--retry-failed`. A retry can never overwrite a good result with an error.
+- The first evaluation judged answers against shortened papers, as described above.
+
+**What could be better:**
+- The same model writes and judges the answers, so the hallucination rate is a rough
+  estimate. A different judge model would be fairer.
+- Precision counts a paper as relevant if it contains any one of my keywords, which is
+  easy to satisfy, so 0.99 is probably too generous.
+- Results change between runs. Several questions flipped between "supported" and
+  "unsupported" from one run to the next, and "prime numbers" got an answer in one run
+  and the fallback message in another. 30 questions and one run is a small sample.
+- The relevance grader is sometimes too strict: for "prime numbers" it rejected every
+  paper even though the search found papers with the keyword.
+- Only one chunk of each paper reaches the model, so it sometimes sees just part of an
+  abstract, and it still adds outside facts now and then (for example in the neutrino
+  question).
+- A rate limit that hits in the middle of a streamed answer is not retried, because the
+  user would see repeated text. It becomes an `error` event instead.
+- The evaluation takes about 20 minutes and uses most of a day of the free Groq plan.
+- Memory is still in RAM only, so conversations are lost when the server restarts.
