@@ -95,7 +95,7 @@ plan. Full table in `reports/eval_report.md`.
 
 The search works well and every attack was blocked. The weak part is the answers. The
 judge is the same model that wrote them and was sometimes too strict, so 0.43 is a rough
-number. Results also change between runs (a first run gave 16/30, kept in `reports_run1/`).
+number. Results also change between runs (a first run gave 16/30)
 
 ## Sample execution logs
 These come from `python -m scripts.demo`.
@@ -559,8 +559,7 @@ caught every attack. The weak part is the answers. I read 3 of the answers the j
 marked unsupported next to their papers. In one (neutrino masses) the model added facts
 that aren't in the abstracts. In the other two the claims matched the abstracts, so the
 judge was too strict. The real hallucination rate is probably lower than 0.43, but I
-only checked 3 answers. My first run is kept in `reports_run1/`. Its judge cut each
-paper off after 600 characters, which made answers look unsupported by mistake. I fixed
+only checked 3 answers. My first run's judge cut each paper off after 600 characters, which made answers look unsupported by mistake. I fixed
 that and ran everything again, so the numbers above are from the second run.
 
 **Tests:** 59 tests pass in total (22 new). They cover the endpoints (answers, blocked
