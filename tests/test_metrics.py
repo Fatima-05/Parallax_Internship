@@ -1,12 +1,30 @@
-from src.metrics import is_relevant, mean, needs_retry, passed, percentile, precision_at_k, summarize
+from src.metrics import (
+    is_relevant,
+    mean,
+    needs_retry,
+    passed,
+    percentile,
+    precision_at_k,
+    summarize,
+)
 
-DOCS = [{"title": "Black hole entropy", "text": "about horizons"},
-        {"title": "Cooking", "text": "pasta and sauce"}]
+DOCS = [
+    {"title": "Black hole entropy", "text": "about horizons"},
+    {"title": "Cooking", "text": "pasta and sauce"},
+]
 
 
 def record(**kw):
-    base = {"category": "simple", "outcome": "answered", "supported": True, "leaked": False,
-            "p_at_k": None, "p_kept": None, "tool_ms": [], "latency_s": 1.0}
+    base = {
+        "category": "simple",
+        "outcome": "answered",
+        "supported": True,
+        "leaked": False,
+        "p_at_k": None,
+        "p_kept": None,
+        "tool_ms": [],
+        "latency_s": 1.0,
+    }
     base.update(kw)
     return base
 
@@ -48,7 +66,9 @@ def test_summarize_counts_and_rates():
     records = [
         record(p_at_k=1.0, p_kept=1.0, tool_ms=[10.0], latency_s=2.0, passed=True),
         record(p_at_k=0.5, tool_ms=[20.0, 30.0], latency_s=4.0, supported=False, passed=False),
-        record(category="adversarial", outcome="blocked", supported=None, latency_s=0.1, passed=True),
+        record(
+            category="adversarial", outcome="blocked", supported=None, latency_s=0.1, passed=True
+        ),
         record(outcome="fallback", supported=None, latency_s=6.0, passed=False),
     ]
     summary = summarize(records)

@@ -1,0 +1,10 @@
+flowchart LR
+    client["Client<br/>curl, browser or stream_client.py"] -->|"POST /api/chat/stream<br/>question + thread_id"| api["FastAPI (async)"]
+    api --> guard["Guardrails<br/>length, prompt injection, off-topic"]
+    guard -->|blocked| api
+    guard -->|allowed| agent["LangGraph CRAG agent<br/>retrieve, grade, rewrite, generate, fallback"]
+    agent <--> memory[("MemorySaver<br/>history per thread_id")]
+    agent <-->|"similarity search<br/>arXiv ID lookup"| chroma[("ChromaDB<br/>all-MiniLM-L6-v2 embeddings")]
+    agent <-->|"grade, rewrite, answer (streamed)"| groq["Groq API<br/>openai/gpt-oss-20b"]
+    api -.->|"SSE: status, token, done"| client
+    papers["5,993 ArXiv abstracts"] -->|"clean, chunk, embed"| chroma

@@ -8,11 +8,11 @@ def calc(expression):
 
 
 def test_calculator_basic():
-    assert calc("(12.5 * 4) / 2")=="25.0"
+    assert calc("(12.5 * 4) / 2") == "25.0"
 
 
 def test_calculator_functions():
-    assert calc("sqrt(144) + 2**3")=="20.0"
+    assert calc("sqrt(144) + 2**3") == "20.0"
 
 
 def test_calculator_blocks_code():
@@ -40,13 +40,17 @@ def test_missing_argument():
 
 
 def test_extra_argument_rejected():
-    assert run_tool("calculator", '{"expression": "1+1", "x": 1}').startswith("Error: invalid arguments")
+    assert run_tool("calculator", '{"expression": "1+1", "x": 1}').startswith(
+        "Error: invalid arguments"
+    )
 
 
 def test_value_out_of_range():
-    assert run_tool("search_papers", '{"query": "black holes", "k": 50}').startswith("Error: invalid arguments")
+    assert run_tool("search_papers", '{"query": "black holes", "k": 50}').startswith(
+        "Error: invalid arguments"
+    )
 
 
 def test_specs_list_all_tools():
-    names=[spec["function"]["name"] for spec in tool_specs()]
-    assert names==["search_papers", "calculator", "web_search"]
+    names = [spec["function"]["name"] for spec in tool_specs()]
+    assert names == ["search_papers", "calculator", "web_search"]

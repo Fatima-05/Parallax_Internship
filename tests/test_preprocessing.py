@@ -1,11 +1,22 @@
 import pandas as pd
-from src.preprocessing import (clean_text, clean_whitespace, is_english,
-                               normalize_unicode, preprocess, strip_html, validate)
+from src.preprocessing import (
+    clean_text,
+    clean_whitespace,
+    is_english,
+    normalize_unicode,
+    preprocess,
+    strip_html,
+    validate,
+)
 
-EN = ("Machine learning models learn patterns from data and are used for many "
-      "tasks such as classification, translation and retrieval of documents.")
-FR = ("Les modèles d'apprentissage automatique apprennent des motifs à partir "
-      "des données et sont utilisés pour de nombreuses tâches de classification.")
+EN = (
+    "Machine learning models learn patterns from data and are used for many "
+    "tasks such as classification, translation and retrieval of documents."
+)
+FR = (
+    "Les modèles d'apprentissage automatique apprennent des motifs à partir "
+    "des données et sont utilisés pour de nombreuses tâches de classification."
+)
 
 
 def test_strip_html():
@@ -39,8 +50,12 @@ def test_preprocess_filters():
     df = pd.DataFrame({"text": [f"<p>{EN}</p>", EN, "short", FR, None]})
     out, report = preprocess(df, min_chars=50)
     assert len(out) == 1 and "<p>" not in out.loc[0, "text"]
-    assert report == {"input": 5, "after_length_filter": 3,
-                      "after_language_filter": 2, "after_dedupe": 1}
+    assert report == {
+        "input": 5,
+        "after_length_filter": 3,
+        "after_language_filter": 2,
+        "after_dedupe": 1,
+    }
 
 
 def test_validate():

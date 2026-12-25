@@ -20,7 +20,7 @@ def parse_sse(text):
     events = []
     for block in text.strip().split("\n\n"):
         event_line, data_line = block.split("\n")
-        events.append((event_line[len("event: "):], json.loads(data_line[len("data: "):])))
+        events.append((event_line[len("event: ") :], json.loads(data_line[len("data: ") :])))
     return events
 
 
@@ -48,12 +48,15 @@ def make_client(monkeypatch):
         app.dependency_overrides[api.get_graph] = lambda: graph
         client = httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test")
         return client, checks
+
     yield install
     app.dependency_overrides.clear()
 
 
 async def test_health():
-    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=app), base_url="http://test"
+    ) as client:
         response = await client.get("/api/health")
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
@@ -88,10 +91,16 @@ async def test_chat_requires_a_question(make_client):
 
 
 async def test_chat_thread_memory_skips_topic_check_on_follow_up(make_client):
-    client, checks = make_client([RELEVANT, "First answer.", "rewritten", RELEVANT, "Second answer."])
+    client, checks = make_client(
+        [RELEVANT, "First answer.", "rewritten", RELEVANT, "Second answer."]
+    )
     async with client:
         first = (await client.post("/api/chat", json={"question": "q1"})).json()
-        second = (await client.post("/api/chat", json={"question": "q2", "thread_id": first["thread_id"]})).json()
+        second = (
+            await client.post(
+                "/api/chat", json={"question": "q2", "thread_id": first["thread_id"]}
+            )
+        ).json()
     assert checks == [True, False]
     assert second["thread_id"] == first["thread_id"]
     assert second["answer"] == "Second answer."
@@ -120,7 +129,11 @@ async def test_stream_sends_status_then_tokens_then_done(make_client):
     assert names[0] == "start"
     assert names[-1] == "done"
     messages = [data["message"] for name, data in events if name == "status"]
-    assert messages == ["Searching the papers...", "Grading retrieved documents...", "Writing the answer..."]
+    assert messages == [
+        "Searching the papers...",
+        "Grading retrieved documents...",
+        "Writing the answer...",
+    ]
     tokens = "".join(data["text"] for name, data in events if name == "token")
     assert tokens == "The answer."
     assert events[-1][1] == {"answer": "The answer.", "blocked": False}
@@ -162,8 +175,14 @@ async def test_stream_follow_up_starts_with_rewrite(make_client):
     async with client:
         first = parse_sse((await client.post("/api/chat/stream", json={"question": "q1"})).text)
         thread_id = first[0][1]["thread_id"]
-        second = parse_sse((await client.post(
-            "/api/chat/stream", json={"question": "the second one?", "thread_id": thread_id})).text)
+        second = parse_sse(
+            (
+                await client.post(
+                    "/api/chat/stream",
+                    json={"question": "the second one?", "thread_id": thread_id},
+                )
+            ).text
+        )
     assert second[1] == ("status", {"message": "Rewriting query..."})
 
 

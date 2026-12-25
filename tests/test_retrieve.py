@@ -12,8 +12,16 @@ class FakeCollection:
     def get(self, where, include):
         self.get_calls.append(where)
         if "0705.1518" in where["doc_id"]["$in"]:
-            return {"documents": ["chunk one", "chunk two"],
-                    "metadatas": [{"title": "Topological  deformation\nof isolated horizons", "doc_id": "0705.1518"}] * 2}
+            return {
+                "documents": ["chunk one", "chunk two"],
+                "metadatas": [
+                    {
+                        "title": "Topological  deformation\nof isolated horizons",
+                        "doc_id": "0705.1518",
+                    }
+                ]
+                * 2,
+            }
         return {"documents": [], "metadatas": []}
 
     def query(self, query_embeddings, n_results):

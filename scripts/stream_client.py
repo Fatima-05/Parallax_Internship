@@ -1,3 +1,5 @@
+"""Terminal client that prints the live server-sent events from the API."""
+
 import json
 import time
 
@@ -6,16 +8,18 @@ import httpx
 URL = "http://127.0.0.1:8000/api/chat/stream"
 
 
-def main():
-    thread_id = None
+def main() -> None:
+    """Ask questions in a loop and print the streamed status lines and answer."""
+    thread_id: str | None = None
     print("Streaming client. Type 'quit' to stop.")
     while True:
         question = input("\nYou: ").strip()
         if question.lower() in ("quit", "exit"):
             break
         body = {"question": question, "thread_id": thread_id}
-        event = None
-        chunks, started = 0, None
+        event: str | None = None
+        chunks = 0
+        started: float | None = None
         with httpx.stream("POST", URL, json=body, timeout=120) as response:
             for line in response.iter_lines():
                 if line.startswith("event:"):
@@ -37,7 +41,7 @@ def main():
                         if data["blocked"] or not data["answer"].strip():
                             print(data["answer"])
                         print()
-                        if chunks:
+                        if chunks and started is not None:
                             print(f"[{chunks} chunks over {time.perf_counter() - started:.2f}s]")
 
 

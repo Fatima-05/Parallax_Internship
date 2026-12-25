@@ -1,3 +1,5 @@
+"""Print the answer and passages for chosen cases from the evaluation report."""
+
 import json
 import sys
 

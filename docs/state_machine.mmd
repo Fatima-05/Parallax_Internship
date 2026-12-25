@@ -1,0 +1,17 @@
+flowchart TD
+    START([START]) --> route_start{route_start}
+    route_start -->|first message| retrieve
+    route_start -->|follow-up| rewrite_query
+    retrieve["retrieve<br/>search ChromaDB, drop injected passages"] --> grade_documents
+    grade_documents["grade_documents<br/>LLM keeps only helpful passages"] --> route_after_grading{route_after_grading}
+    route_after_grading -->|relevant| generate
+    route_after_grading -->|irrelevant, fewer than 3 searches| rewrite_query
+    route_after_grading -->|irrelevant, 3 searches done| fallback
+    rewrite_query["rewrite_query<br/>LLM writes a better search query"] --> retrieve
+    generate["generate<br/>stream the answer from kept passages"] --> END([END])
+    fallback["fallback<br/>polite 'could not find it' answer"] --> END
+    retrieve <-->|"embed query, top 50 chunks, dedupe to 5 papers<br/>or direct arXiv ID lookup"| chroma[("ChromaDB<br/>arxiv_chunks<br/>8,353 chunks")]
+    classDef store fill:#fff3cd,stroke:#b58900,color:#000
+    classDef decision fill:#e8f0fe,stroke:#3367d6,color:#000
+    class chroma store
+    class route_start,route_after_grading decision
