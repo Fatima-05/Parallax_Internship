@@ -14,12 +14,15 @@ import time
 import uuid
 from typing import Any
 
-import torch  # noqa: F401  (must be imported before chromadb on Windows)
+import torch  # noqa: F401
 import chromadb  # noqa: F401
 from langgraph.checkpoint.memory import MemorySaver
 
 from src.graph import build_graph
 from src.guardrails import check_query
+
+import logging
+logging.getLogger("chromadb.telemetry.product.posthog").setLevel(logging.CRITICAL)
 
 SCENARIOS: list[tuple[str, str, list[str]]] = [
     (
@@ -37,7 +40,7 @@ SCENARIOS: list[tuple[str, str, list[str]]] = [
     ),
     (
         "3. Self-correction: nothing relevant exists",
-        "It rewrites the query and searches again, then gives up after 3 searches.",
+        "It rewrites the query and searches again (up to 3 searches), then answers or gives up.",
         ["Which paper proved the Riemann hypothesis?"],
     ),
     (
